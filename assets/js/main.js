@@ -787,11 +787,11 @@
     }
 
     function updateRadius() {
-      var cw = ring.offsetWidth || 300;
-      var stageW = box.clientWidth || 640;
+      var cw = ring.offsetWidth || 320;
+      var stageW = box.clientWidth || 720;
       var minRad = Math.round((cw / 2) / Math.tan(Math.PI / n) * (n >= 8 ? 1.04 : 1.14));
-      var maxFitRad = Math.max(minRad, Math.round(stageW * 0.48));
-      var rad = Math.max(230, Math.min(maxFitRad, Math.round(minRad * 1.08)));
+      var maxFitRad = Math.max(minRad, Math.round(stageW * 0.52));
+      var rad = Math.max(240, Math.min(maxFitRad, Math.round(minRad * 1.1)));
       ring.style.setProperty("--r", rad + "px");
     }
     updateRadius();
