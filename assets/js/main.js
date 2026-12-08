@@ -787,8 +787,11 @@
     }
 
     function updateRadius() {
-      var cw = ring.offsetWidth || 280;
-      var rad = Math.max(230, Math.round((cw / 2) / Math.tan(Math.PI / n) * (n >= 8 ? 1.08 : 1.18)));
+      var cw = ring.offsetWidth || 300;
+      var stageW = box.clientWidth || 640;
+      var minRad = Math.round((cw / 2) / Math.tan(Math.PI / n) * (n >= 8 ? 1.04 : 1.14));
+      var maxFitRad = Math.max(minRad, Math.round(stageW * 0.48));
+      var rad = Math.max(230, Math.min(maxFitRad, Math.round(minRad * 1.08)));
       ring.style.setProperty("--r", rad + "px");
     }
     updateRadius();
@@ -798,7 +801,10 @@
       cards.forEach(function (c) {
         if (c !== exceptCard) {
           var lv = q(".hcard__live", c);
-          if (lv && lv.innerHTML) lv.innerHTML = "";
+          if (lv) {
+            lv.classList.remove("is-ready");
+            if (lv.innerHTML) lv.innerHTML = "";
+          }
         }
       });
     }
@@ -816,7 +822,21 @@
         var lv = q(".hcard__live", card);
         if (!lv) return;
         if (!lv.querySelector("iframe")) {
-          lv.innerHTML = '<iframe src="https://www.youtube.com/embed/' + vid + '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + vid + '&playsinline=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" tabindex="-1" aria-hidden="true"></iframe>';
+          lv.classList.remove("is-ready");
+          var ifr = d.createElement("iframe");
+          ifr.src = "https://www.youtube.com/embed/" + vid + "?autoplay=1&mute=1&controls=0&loop=1&playlist=" + vid + "&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3";
+          ifr.setAttribute("allow", "accelerometer; autoplay; encrypted-media; picture-in-picture");
+          ifr.setAttribute("tabindex", "-1");
+          ifr.setAttribute("aria-hidden", "true");
+          ifr.addEventListener("load", function () {
+            setTimeout(function () {
+              if (card.classList.contains("is-front") && lv.contains(ifr)) {
+                lv.classList.add("is-ready");
+              }
+            }, 950);
+          });
+          lv.innerHTML = "";
+          lv.appendChild(ifr);
         }
       }, 420);
     }
