@@ -55,56 +55,22 @@
     camera.position.set(0, 0, 8.6);
 
     var group = new THREE.Group();
-    // Position subtly behind the center-right axis so it frames both typography & 3D video ring
-    group.position.set(0.35, -0.1, 0);
     scene.add(group);
 
-    // Sculpted Liquid Chrome / Glassmorphic Pulse Torus-Knot
-    var knotGeo = new THREE.TorusKnotGeometry(2.15, 0.24, 150, 24, 2, 3);
-    var glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x111715,
-      emissive: 0x050a08,
-      metalness: 0.92,
-      roughness: 0.14,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
-      reflectivity: 1.0,
-      transparent: true,
-      opacity: 0.52
-    });
-    var knot = new THREE.Mesh(knotGeo, glassMat);
-    group.add(knot);
-
-    // Outer brand-green glowing orbital ring
-    var ring1Geo = new THREE.TorusGeometry(3.25, 0.018, 16, 120);
-    var ring1Mat = new THREE.MeshBasicMaterial({ color: 0x2FCB7C, transparent: true, opacity: 0.34 });
-    var ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.x = Math.PI * 0.38;
-    ring1.rotation.y = Math.PI * 0.15;
-    group.add(ring1);
-
-    // Inner brand-red pulse ring
-    var ring2Geo = new THREE.TorusGeometry(2.68, 0.022, 16, 120);
-    var ring2Mat = new THREE.MeshBasicMaterial({ color: 0xE10600, transparent: true, opacity: 0.42 });
-    var ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.x = -Math.PI * 0.32;
-    ring2.rotation.y = -Math.PI * 0.2;
-    group.add(ring2);
-
-    // Ambient micro light dust in brand Red, Green & White
-    var pCount = 150;
+    // Ultra-subtle ambient micro light dust in brand Red, Green & White (zero visual clutter)
+    var pCount = 90;
     var pPos = new Float32Array(pCount * 3);
     var pCol = new Float32Array(pCount * 3);
     var cRed = new THREE.Color(0xE10600);
     var cGrn = new THREE.Color(0x2FCB7C);
     var cWht = new THREE.Color(0xFFFFFF);
     for (var i = 0; i < pCount; i++) {
-      var r = 2.4 + Math.random() * 4.4;
+      var r = 2.6 + Math.random() * 5.2;
       var th = Math.random() * Math.PI * 2;
       var ph = Math.acos(2 * Math.random() - 1);
-      pPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-      pPos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th) * 0.7;
-      pPos[i * 3 + 2] = r * Math.cos(ph) * 0.6;
+      pPos[i * 3] = r * Math.sin(ph) * Math.cos(th) * 1.45;
+      pPos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th) * 0.72;
+      pPos[i * 3 + 2] = r * Math.cos(ph) * 0.55;
       var c = i % 3 === 0 ? cRed : (i % 3 === 1 ? cGrn : cWht);
       pCol[i * 3] = c.r; pCol[i * 3 + 1] = c.g; pCol[i * 3 + 2] = c.b;
     }
@@ -112,28 +78,15 @@
     pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
     pGeo.setAttribute("color", new THREE.BufferAttribute(pCol, 3));
     var pMat = new THREE.PointsMaterial({
-      size: 0.045,
+      size: 0.042,
       vertexColors: true,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.42,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
     var pts = new THREE.Points(pGeo, pMat);
     group.add(pts);
-
-    // Brand-locked Rim Lighting
-    var amb = new THREE.AmbientLight(0xffffff, 0.55);
-    scene.add(amb);
-    var redLight = new THREE.PointLight(0xE10600, 4.2, 22);
-    redLight.position.set(-4.5, 2.5, 4.5);
-    scene.add(redLight);
-    var greenLight = new THREE.PointLight(0x2FCB7C, 3.8, 22);
-    greenLight.position.set(4.8, -2.6, 4.2);
-    scene.add(greenLight);
-    var keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
-    keyLight.position.set(0, 4, 6);
-    scene.add(keyLight);
 
     var W = 1, H = 1;
     function resize() {
@@ -176,15 +129,9 @@
       mx += (tx - mx) * 0.05;
       my += (ty - my) * 0.05;
 
-      knot.rotation.x = t * 0.42 + my * 0.35 + scrollRatio * 0.8;
-      knot.rotation.y = t * 0.58 + mx * 0.45 + scrollRatio * 1.1;
-      ring1.rotation.z = t * 0.28;
-      ring2.rotation.z = -t * 0.36;
-      pts.rotation.y = t * 0.14 + mx * 0.15;
-
-      var s = 1 + Math.sin(t * 1.2) * 0.035 + scrollRatio * 0.16;
-      group.scale.set(s, s, s);
-      group.position.y = -0.1 - scrollRatio * 0.8;
+      pts.rotation.y = t * 0.1 + mx * 0.14;
+      pts.rotation.x = my * 0.08 + scrollRatio * 0.25;
+      group.position.y = -scrollRatio * 0.45;
 
       renderer.render(scene, camera);
       raf = requestAnimationFrame(render);

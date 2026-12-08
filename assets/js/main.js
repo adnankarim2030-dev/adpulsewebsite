@@ -812,33 +812,8 @@
     function playFrontPreview(card) {
       if (vidTimer) clearTimeout(vidTimer);
       stopAllPreviews(card);
-      if (!card || reduced || !vis || d.hidden) return;
-      var mediaEl = q("[data-video]", card);
-      var vid = (mediaEl && mediaEl.dataset.video) || card.dataset.video;
-      if (!vid) return;
-      vidTimer = setTimeout(function () {
-        if (!card.classList.contains("is-front") || !vis || d.hidden) return;
-        if (lb && lb.classList.contains("is-open")) return;
-        var lv = q(".hcard__live", card);
-        if (!lv) return;
-        if (!lv.querySelector("iframe")) {
-          lv.classList.remove("is-ready");
-          var ifr = d.createElement("iframe");
-          ifr.src = "https://www.youtube.com/embed/" + vid + "?autoplay=1&mute=1&controls=0&loop=1&playlist=" + vid + "&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3";
-          ifr.setAttribute("allow", "accelerometer; autoplay; encrypted-media; picture-in-picture");
-          ifr.setAttribute("tabindex", "-1");
-          ifr.setAttribute("aria-hidden", "true");
-          ifr.addEventListener("load", function () {
-            setTimeout(function () {
-              if (card.classList.contains("is-front") && lv.contains(ifr)) {
-                lv.classList.add("is-ready");
-              }
-            }, 950);
-          });
-          lv.innerHTML = "";
-          lv.appendChild(ifr);
-        }
-      }, 420);
+      // Keep razor-sharp local HD campaign visual visible on front card (zero black buffering spinner);
+      // clicking the front card or "Watch reel" opens the instant full-HD Lightbox with sound.
     }
 
     function setFront(i) {

@@ -1651,8 +1651,11 @@ canvas.p3d-dim { opacity: .22 !important; }
 }
 @media (min-width: 1081px) {
   .hero--ring .hero__main > .container {
-    padding-right: calc(var(--gutter) + 116px);
+    padding-right: var(--gutter);
   }
+}
+.hero--ring .hero__index {
+  display: none !important;
 }
 .hero--ring, .page-hero--ring {
   position: relative;
@@ -1683,15 +1686,15 @@ canvas.p3d-dim { opacity: .22 !important; }
 }
 .hero-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.16fr);
-  gap: clamp(20px, 2.4vw, 44px);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.12fr);
+  gap: clamp(24px, 3vw, 56px);
   align-items: center;
   width: 100%;
 }
 .hero--ring .hero__copy,
 .hero-split__copy {
   display: grid;
-  gap: clamp(16px, 2vh, 24px);
+  gap: clamp(14px, 1.8vh, 20px);
   align-content: center;
   position: relative;
   z-index: 3;
@@ -1701,17 +1704,17 @@ canvas.p3d-dim { opacity: .22 !important; }
 }
 .hero-split__copy .lead,
 .hero-split__copy .hero__text {
-  font-size: clamp(16px, 1.18vw, 22px);
-  line-height: 1.56;
-  max-width: 66ch;
+  font-size: clamp(15.5px, 1.1vw, 20px);
+  line-height: 1.54;
+  max-width: 58ch;
 }
 .page-hero--ring h1 {
-  font-size: clamp(44px, min(6.2vw, 11.4vh), 128px);
-  line-height: .9;
+  font-size: clamp(40px, min(5.0vw, 9.2vh), 104px);
+  line-height: .91;
 }
 .hero--ring h1 {
-  font-size: clamp(46px, min(6.6vw, 12.2vh), 138px);
-  line-height: .89;
+  font-size: clamp(42px, min(5.1vw, 9.4vh), 108px);
+  line-height: .91;
 }
 .hero-split__copy .hero__actions,
 .hero-split__copy .page-hero__actions {
@@ -1763,8 +1766,8 @@ canvas.p3d-dim { opacity: .22 !important; }
 .hring {
   position: relative;
   width: 100%;
-  height: clamp(440px, min(33vw, 66vh), 620px);
-  perspective: 2100px;
+  height: clamp(400px, min(30vw, 58vh), 540px);
+  perspective: 2000px;
   perspective-origin: 50% 42%;
   user-select: none;
   touch-action: pan-y;
@@ -1777,11 +1780,11 @@ canvas.p3d-dim { opacity: .22 !important; }
   place-items: center;
 }
 .hring__ring {
-  --w: clamp(290px, min(24.5vw, 48vh), 460px);
-  --r: 420px;
+  --w: clamp(276px, min(22vw, 43vh), 410px);
+  --r: 390px;
   position: relative;
   width: var(--w);
-  height: clamp(390px, min(29.5vw, 59vh), 550px);
+  height: clamp(366px, min(27vw, 52vh), 488px);
   transform-style: preserve-3d;
   transform: translateZ(calc(var(--r) * -1)) rotateX(var(--tilt, -5deg)) rotateY(var(--rot, 0deg));
   will-change: transform;
