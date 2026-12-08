@@ -25,41 +25,13 @@
 
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=3.0">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="/assets/js/hero3d.js" defer></script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/hero3d.js?v=3.0" defer></script>
+<script src="/assets/js/main.js?v=3.0" defer></script>
 </head>
 <body>
-<div class="preloader intro" aria-hidden="true">
-  <div class="intro__stage">
-    <svg class="intro__map" viewBox="-80 -60 1160 1080" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <linearGradient id="pk-stroke" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E10600"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#2FCB7C"/></linearGradient>
-        <pattern id="pk-dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.1" fill="#2FCB7C"/></pattern>
-        <radialGradient id="pk-wave"><stop offset=".72" stop-color="#2FCB7C" stop-opacity="0"/><stop offset=".92" stop-color="#2FCB7C" stop-opacity=".55"/><stop offset=".97" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
-        <radialGradient id="pk-wave-red"><stop offset=".78" stop-color="#E10600" stop-opacity="0"/><stop offset=".95" stop-color="#E10600" stop-opacity=".7"/><stop offset="1" stop-color="#E10600" stop-opacity="0"/></radialGradient>
-        <clipPath id="pk-clip"><path d="M982.7 98.3 L1000.0 137.5 L996.9 146.0 L972.2 163.8 L937.7 168.8 L917.3 180.9 L830.4 161.7 L809.4 170.3 L799.5 189.5 L810.0 199.5 L805.7 211.6 L827.3 220.1 L810.6 236.5 L821.1 251.5 L811.8 274.3 L830.4 288.5 L833.4 304.2 L852.6 304.9 L853.8 324.1 L872.9 326.3 L893.9 339.1 L889.0 349.1 L845.8 371.9 L843.3 379.7 L848.2 396.8 L843.9 416.7 L850.7 427.4 L832.8 438.1 L805.7 470.9 L807.5 485.8 L800.1 495.1 L773.6 506.5 L747.1 566.3 L709.4 590.5 L680.4 646.8 L614.4 664.6 L603.9 648.2 L589.8 642.5 L573.7 654.7 L558.9 681.7 L536.7 706.7 L534.9 733.7 L574.3 750.1 L571.3 792.9 L581.1 807.1 L605.2 810.0 L605.2 827.8 L629.9 879.8 L624.9 888.3 L629.2 900.4 L609.5 911.8 L600.9 909.0 L599.0 899.0 L595.3 899.7 L553.4 916.8 L537.9 909.7 L489.8 906.8 L486.1 931.8 L459.0 933.9 L448.5 946.7 L433.1 936.0 L430.6 941.0 L421.3 942.5 L420.1 934.6 L410.9 933.2 L399.1 916.8 L390.5 874.8 L361.5 867.7 L361.5 841.3 L344.8 816.4 L331.9 815.7 L326.3 822.8 L347.3 825.6 L243.1 835.6 L231.3 842.7 L198.6 829.2 L167.8 832.7 L163.5 842.7 L112.3 839.2 L90.7 848.4 L83.9 842.0 L66.0 848.4 L45.0 844.1 L50.6 804.3 L56.1 797.8 L61.7 770.1 L86.4 760.8 L98.7 746.6 L143.1 740.1 L151.8 704.5 L143.7 697.4 L118.4 697.4 L121.5 679.6 L118.4 626.9 L106.1 627.6 L93.2 614.1 L64.8 604.8 L48.1 587.7 L29.6 546.4 L0.0 511.5 L101.2 543.5 L168.4 537.1 L201.1 545.0 L219.0 534.3 L262.2 532.8 L332.5 510.8 L337.4 503.6 L333.1 493.7 L339.9 444.5 L369.5 411.7 L407.8 413.9 L425.7 406.0 L415.8 393.9 L451.6 373.3 L478.7 373.3 L495.4 385.4 L520.7 363.3 L518.2 328.4 L528.7 310.6 L534.2 286.4 L560.1 280.0 L581.1 267.1 L583.0 261.4 L557.1 223.7 L558.3 215.8 L564.5 213.0 L605.2 220.1 L629.9 213.0 L632.9 190.2 L624.9 178.8 L665.0 132.5 L660.7 124.7 L661.9 106.1 L653.3 86.2 L638.5 71.2 L665.0 42.7 L674.3 43.5 L698.3 24.2 L757.6 12.1 L797.7 10.7 L814.3 15.0 L848.9 0.0 L882.8 5.0 L895.1 9.3 L899.4 21.4 L914.9 21.4 L927.8 31.3 L933.4 47.0 L929.7 70.5 L939.5 75.5 L944.5 86.2 L969.2 81.9 L969.8 90.5 L982.7 98.3 Z"/></clipPath>
-        <filter id="pk-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <g clip-path="url(#pk-clip)">
-        <path class="intro__base" d="M982.7 98.3 L1000.0 137.5 L996.9 146.0 L972.2 163.8 L937.7 168.8 L917.3 180.9 L830.4 161.7 L809.4 170.3 L799.5 189.5 L810.0 199.5 L805.7 211.6 L827.3 220.1 L810.6 236.5 L821.1 251.5 L811.8 274.3 L830.4 288.5 L833.4 304.2 L852.6 304.9 L853.8 324.1 L872.9 326.3 L893.9 339.1 L889.0 349.1 L845.8 371.9 L843.3 379.7 L848.2 396.8 L843.9 416.7 L850.7 427.4 L832.8 438.1 L805.7 470.9 L807.5 485.8 L800.1 495.1 L773.6 506.5 L747.1 566.3 L709.4 590.5 L680.4 646.8 L614.4 664.6 L603.9 648.2 L589.8 642.5 L573.7 654.7 L558.9 681.7 L536.7 706.7 L534.9 733.7 L574.3 750.1 L571.3 792.9 L581.1 807.1 L605.2 810.0 L605.2 827.8 L629.9 879.8 L624.9 888.3 L629.2 900.4 L609.5 911.8 L600.9 909.0 L599.0 899.0 L595.3 899.7 L553.4 916.8 L537.9 909.7 L489.8 906.8 L486.1 931.8 L459.0 933.9 L448.5 946.7 L433.1 936.0 L430.6 941.0 L421.3 942.5 L420.1 934.6 L410.9 933.2 L399.1 916.8 L390.5 874.8 L361.5 867.7 L361.5 841.3 L344.8 816.4 L331.9 815.7 L326.3 822.8 L347.3 825.6 L243.1 835.6 L231.3 842.7 L198.6 829.2 L167.8 832.7 L163.5 842.7 L112.3 839.2 L90.7 848.4 L83.9 842.0 L66.0 848.4 L45.0 844.1 L50.6 804.3 L56.1 797.8 L61.7 770.1 L86.4 760.8 L98.7 746.6 L143.1 740.1 L151.8 704.5 L143.7 697.4 L118.4 697.4 L121.5 679.6 L118.4 626.9 L106.1 627.6 L93.2 614.1 L64.8 604.8 L48.1 587.7 L29.6 546.4 L0.0 511.5 L101.2 543.5 L168.4 537.1 L201.1 545.0 L219.0 534.3 L262.2 532.8 L332.5 510.8 L337.4 503.6 L333.1 493.7 L339.9 444.5 L369.5 411.7 L407.8 413.9 L425.7 406.0 L415.8 393.9 L451.6 373.3 L478.7 373.3 L495.4 385.4 L520.7 363.3 L518.2 328.4 L528.7 310.6 L534.2 286.4 L560.1 280.0 L581.1 267.1 L583.0 261.4 L557.1 223.7 L558.3 215.8 L564.5 213.0 L605.2 220.1 L629.9 213.0 L632.9 190.2 L624.9 178.8 L665.0 132.5 L660.7 124.7 L661.9 106.1 L653.3 86.2 L638.5 71.2 L665.0 42.7 L674.3 43.5 L698.3 24.2 L757.6 12.1 L797.7 10.7 L814.3 15.0 L848.9 0.0 L882.8 5.0 L895.1 9.3 L899.4 21.4 L914.9 21.4 L927.8 31.3 L933.4 47.0 L929.7 70.5 L939.5 75.5 L944.5 86.2 L969.2 81.9 L969.8 90.5 L982.7 98.3 Z"/>
-        <rect class="intro__dots" x="-80" y="-60" width="1160" height="1080" fill="url(#pk-dots)"/>
-        <circle class="intro__wave w1" cx="380.6" cy="867.7" r="10" fill="url(#pk-wave)"/>
-        <circle class="intro__wave w2" cx="380.6" cy="867.7" r="10" fill="url(#pk-wave-red)"/>
-        <circle class="intro__wave w3" cx="380.6" cy="867.7" r="10" fill="url(#pk-wave)"/>
-      </g>
-      <path class="intro__outline" d="M982.7 98.3 L1000.0 137.5 L996.9 146.0 L972.2 163.8 L937.7 168.8 L917.3 180.9 L830.4 161.7 L809.4 170.3 L799.5 189.5 L810.0 199.5 L805.7 211.6 L827.3 220.1 L810.6 236.5 L821.1 251.5 L811.8 274.3 L830.4 288.5 L833.4 304.2 L852.6 304.9 L853.8 324.1 L872.9 326.3 L893.9 339.1 L889.0 349.1 L845.8 371.9 L843.3 379.7 L848.2 396.8 L843.9 416.7 L850.7 427.4 L832.8 438.1 L805.7 470.9 L807.5 485.8 L800.1 495.1 L773.6 506.5 L747.1 566.3 L709.4 590.5 L680.4 646.8 L614.4 664.6 L603.9 648.2 L589.8 642.5 L573.7 654.7 L558.9 681.7 L536.7 706.7 L534.9 733.7 L574.3 750.1 L571.3 792.9 L581.1 807.1 L605.2 810.0 L605.2 827.8 L629.9 879.8 L624.9 888.3 L629.2 900.4 L609.5 911.8 L600.9 909.0 L599.0 899.0 L595.3 899.7 L553.4 916.8 L537.9 909.7 L489.8 906.8 L486.1 931.8 L459.0 933.9 L448.5 946.7 L433.1 936.0 L430.6 941.0 L421.3 942.5 L420.1 934.6 L410.9 933.2 L399.1 916.8 L390.5 874.8 L361.5 867.7 L361.5 841.3 L344.8 816.4 L331.9 815.7 L326.3 822.8 L347.3 825.6 L243.1 835.6 L231.3 842.7 L198.6 829.2 L167.8 832.7 L163.5 842.7 L112.3 839.2 L90.7 848.4 L83.9 842.0 L66.0 848.4 L45.0 844.1 L50.6 804.3 L56.1 797.8 L61.7 770.1 L86.4 760.8 L98.7 746.6 L143.1 740.1 L151.8 704.5 L143.7 697.4 L118.4 697.4 L121.5 679.6 L118.4 626.9 L106.1 627.6 L93.2 614.1 L64.8 604.8 L48.1 587.7 L29.6 546.4 L0.0 511.5 L101.2 543.5 L168.4 537.1 L201.1 545.0 L219.0 534.3 L262.2 532.8 L332.5 510.8 L337.4 503.6 L333.1 493.7 L339.9 444.5 L369.5 411.7 L407.8 413.9 L425.7 406.0 L415.8 393.9 L451.6 373.3 L478.7 373.3 L495.4 385.4 L520.7 363.3 L518.2 328.4 L528.7 310.6 L534.2 286.4 L560.1 280.0 L581.1 267.1 L583.0 261.4 L557.1 223.7 L558.3 215.8 L564.5 213.0 L605.2 220.1 L629.9 213.0 L632.9 190.2 L624.9 178.8 L665.0 132.5 L660.7 124.7 L661.9 106.1 L653.3 86.2 L638.5 71.2 L665.0 42.7 L674.3 43.5 L698.3 24.2 L757.6 12.1 L797.7 10.7 L814.3 15.0 L848.9 0.0 L882.8 5.0 L895.1 9.3 L899.4 21.4 L914.9 21.4 L927.8 31.3 L933.4 47.0 L929.7 70.5 L939.5 75.5 L944.5 86.2 L969.2 81.9 L969.8 90.5 L982.7 98.3 Z" filter="url(#pk-glow)"/>
-      <g class="intro__arcs"><path class="intro__arc" d="M380.6 867.7 Q412.0 825.3 464.5 829.9"/><path class="intro__arc" d="M380.6 867.7 Q241.7 777.2 91.9 848.4"/><path class="intro__arc" d="M380.6 867.7 Q381.0 734.5 494.8 665.3"/><path class="intro__arc" d="M380.6 867.7 Q486.4 678.0 380.0 488.7"/><path class="intro__arc" d="M380.6 867.7 Q411.7 600.4 655.8 487.3"/><path class="intro__arc" d="M380.6 867.7 Q437.0 529.1 755.1 400.3"/><path class="intro__arc" d="M380.6 867.7 Q473.3 502.8 832.8 391.1"/><path class="intro__arc" d="M380.6 867.7 Q391.0 449.2 753.2 239.4"/><path class="intro__arc" d="M380.6 867.7 Q337.2 463.8 658.9 215.8"/></g>
-      <g class="intro__cities"><g class="intro__city is-hq" transform="translate(380.6 867.7)"><circle class="intro__ping" r="10"/><circle class="intro__pin" r="9"/><text x="16" y="40" text-anchor="start">Karachi · HQ</text></g><g class="intro__city" transform="translate(464.5 829.9)"><circle class="intro__ping" r="10"/><circle class="intro__pin" r="6"/><text x="18" y="8" text-anchor="start">Hyderabad</text></g><g class="intro__city" transform="translate(91.9 848.4)"><circle class="intro__ping" r="10"/><circle class="intro__pin" r="6"/><text x="0" y="-22" text-anchor="middle">Gwadar</text></g><g class="intro__city" transform="translate(494.8 665.3)"><circle class="intro__ping" r="10"/><circle class="intro__pin" r="6"/><text x="18" y="6" text-anchor="start">Sukkur</text></g><g class="intro__city" transform="translate(380.0 488.7)"><circle class="intro__ping" r="10"/><circle class="intro__pin" r="6"/><text x="-18" y="6" text-anchor="end">Quetta</text></g><g class="intro__city" transform="translate(655.8 487.3)"><circle class="intro__ping" r="10"/><circle class="intro__pin" r="6"/><text x="-18" y="18" text-anchor="end">Multan</text></g><g class="intro__city" transform="translate(755.1 400.3)"><circle class="intro__ping" r="10"/><circle class="intro__pin" r="6"/><text x="-18" y="16" text-anchor="end">Faisalabad</text></g><g class="intro__city" transform="translate(832.8 391.1)"><circle class="intro__ping" r="10"/><circle class="intro__pin" r="6"/><text x="18" y="14" text-anchor="start">Lahore</text></g><g class="intro__city" transform="translate(753.2 239.4)"><circle class="intro__ping" r="10"/><circle class="intro__pin" r="6"/><text x="18" y="6" text-anchor="start">Islamabad</text></g><g class="intro__city" transform="translate(658.9 215.8)"><circle class="intro__ping" r="10"/><circle class="intro__pin" r="6"/><text x="-18" y="-8" text-anchor="end">Peshawar</text></g></g>
-    </svg>
-    <div class="intro__copy">
-      <span class="intro__brand logo logo--intro" aria-hidden="true"><span class="logo__emblem"><i class="logo__halo" aria-hidden="true"></i><img src="/assets/img/emblem.webp" alt="" width="96" height="96" decoding="async"><i class="logo__rays" aria-hidden="true"></i></span><span class="logo__type"><span class="logo__word"></span><span class="logo__imc"></span></span></span>
-      <span class="intro__line">From Karachi to every corner of Pakistan</span>
-    </div>
-  </div>
-  <button class="intro__skip" type="button">Skip intro</button>
-</div><div class="progress" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
 <div class="wipe" aria-hidden="true"><span></span><span></span><span></span></div>
 <header class="site-header">
   <div class="container nav">
@@ -77,21 +49,211 @@
   <a class="btn" href="/contact/">Lock in Your Quote <span class="arr">→</span></a>
 </div>
 <main id="main">
-<section class="page-hero on-dark">
-  <canvas class="hero__canvas" data-scene="8" data-offset="2.8" aria-hidden="true"></canvas>
+<section class="page-hero page-hero--ring on-dark">
   <div class="hero__grid-floor" aria-hidden="true"></div>
   <div class="container page-hero__inner">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Services</span></nav>
-    <h1 data-split data-split-now>Our <span class="red">services</span></h1>
-    <p class="lead">A 360° media agency: TVC productions, outdoor media, media buying, corporate events, PR, BTL, digital marketing and AI video ads, all under one roof.</p>
-    <div class="page-hero__actions"><a class="btn btn--lg" href="/contact/">Lock in Your Quote <span class="arr">→</span></a></div>
-    <div class="page-hero__meta">PBA &amp; APNS member · <b>360°</b> solutions</div>
+    <div class="hero-split">
+      <div class="hero-split__copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Service Suite</span></nav>
+        <h1 data-split data-split-now>360° Service <span class="red">Suite</span></h1>
+        <p class="lead">Eight specialized practices engineered to work as one multiplier — broadcast TVCs, outdoor dominance, accredited media buying, corporate events, PR, BTL, digital performance and AI video ads.</p>
+        <div class="page-hero__actions"><a class="btn btn--lg" href="/contact/">Build Custom 360° Plan <span class="arr">→</span></a><a class="btn btn--ghost btn--lg" href="#imc-bundles">View IMC Bundles</a></div>
+        <div class="hero-badges"><span class="hero-badge"><b>8</b> In-House Practices</span><span class="hero-badge"><b>PBA &amp; APNS</b> Accredited</span><span class="hero-badge"><b>1</b> Unified Team</span></div>
+      </div>
+      <div class="hring-wrap">
+      <div class="hring" data-hring aria-label="All 8 AdPulse services video ring">
+        <div class="hring__scene"><div class="hring__ring" style="--n:8">
+          <article class="hcard is-front" style="--i:0" data-i="0">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="13" height="10" rx="2"/><path d="M15.5 11.5l6-3.5v10l-6-3.5"/><circle cx="6.5" cy="5" r="2.2"/><circle cx="11.8" cy="5" r="2.2"/></svg></span><span class="hcard__tag">01</span></div>
+            <div class="hcard__media" data-video="CQL6HKWmMYI" data-title="AdPulse Official Showreel — TVC Production" data-cat="TVC Reel" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/CQL6HKWmMYI.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CQL6HKWmMYI/hqdefault.jpg'" alt="TVC Production" loading="eager" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">TVC Reel</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">TVC Production</h3>
+            <p class="hcard__desc">In-house cinema studios & broadcast commercials dominating TV and digital screens.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="CQL6HKWmMYI" data-title="AdPulse Official Showreel — TVC Production" data-cat="TVC Reel">Watch reel ▶</button><a class="hcard__ask" href="/services/tvc-production/">Explore →</a></div>
+          </article>
+          <article class="hcard" style="--i:1" data-i="1">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M8 21h8M12 18v3M8.5 2.5L12 6l3.5-3.5"/><path d="M6 10h6M6 13.5h8"/></svg></span><span class="hcard__tag">02</span></div>
+            <div class="hcard__media" data-video="O4PA9w84MiM" data-title="Dewan Shehzore Smart — Nationwide Media Buying" data-cat="Media Buying" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/O4PA9w84MiM.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/O4PA9w84MiM/hqdefault.jpg'" alt="Media Buying" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">Media Buying</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">Media Buying</h3>
+            <p class="hcard__desc">PBA & APNS accredited prime-time TV, print and programmatic buying.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="O4PA9w84MiM" data-title="Dewan Shehzore Smart — Nationwide Media Buying" data-cat="Media Buying">Watch reel ▶</button><a class="hcard__ask" href="/services/media-buying/">Explore →</a></div>
+          </article>
+          <article class="hcard" style="--i:2" data-i="2">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="10" rx="1"/><path d="M8 13.5v7M16 13.5v7M5 20.5h14"/><path d="M6 10.5l3-3 3 2 4-4"/></svg></span><span class="hcard__tag">03</span></div>
+            <div class="hcard__media" data-video="diiLwpRsgwo" data-title="Oxford Store Winter Sale — Outdoor Media" data-cat="OOH & DOOH" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/diiLwpRsgwo.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/diiLwpRsgwo/hqdefault.jpg'" alt="Outdoor Media" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">OOH & DOOH</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">Outdoor Media</h3>
+            <p class="hcard__desc">High-traffic hoardings, digital SMD towers and transit wraps across 50+ cities.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="diiLwpRsgwo" data-title="Oxford Store Winter Sale — Outdoor Media" data-cat="OOH & DOOH">Watch reel ▶</button><a class="hcard__ask" href="/services/outdoor-media/">Explore →</a></div>
+          </article>
+          <article class="hcard" style="--i:3" data-i="3">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/><path d="M3 21h18"/></svg></span><span class="hcard__tag">04</span></div>
+            <div class="hcard__media" data-video="0XnUqFWmqeQ" data-title="Chase Up Jinnah Avenue — BTL Activation" data-cat="BTL Activation" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/0XnUqFWmqeQ.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0XnUqFWmqeQ/hqdefault.jpg'" alt="BTL Marketing" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">BTL Activation</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">BTL Marketing</h3>
+            <p class="hcard__desc">Trained on-ground field teams driving live consumer trials and store launches.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="0XnUqFWmqeQ" data-title="Chase Up Jinnah Avenue — BTL Activation" data-cat="BTL Activation">Watch reel ▶</button><a class="hcard__ask" href="/services/btl-marketing/">Explore →</a></div>
+          </article>
+          <article class="hcard" style="--i:4" data-i="4">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18M5 20.5v-4h14v4"/><path d="M8 3.5l-3.5 10M16 3.5l3.5 10"/><path d="M12 7v6.5"/><circle cx="12" cy="4.8" r="1.6"/></svg></span><span class="hcard__tag">05</span></div>
+            <div class="hcard__media" data-video="87Wco-cH_yU" data-title="Marka-e-Haq Governor House — Corporate Events" data-cat="Live Events" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/87Wco-cH_yU.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/87Wco-cH_yU/hqdefault.jpg'" alt="Corporate Events" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">Live Events</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">Corporate Events</h3>
+            <p class="hcard__desc">200+ turnkey product launches, dealer conventions and state ceremonies.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="87Wco-cH_yU" data-title="Marka-e-Haq Governor House — Corporate Events" data-cat="Live Events">Watch reel ▶</button><a class="hcard__ask" href="/services/corporate-events/">Explore →</a></div>
+          </article>
+          <article class="hcard" style="--i:5" data-i="5">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10v4a1 1 0 0 0 1 1h2l8 4.5V4.5l-8 4.5h-2a1 1 0 0 0-1 1z"/><path d="M7 15l1.5 5h2.5L10 15.5"/><path d="M18 9a4 4 0 0 1 0 6M20.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="hcard__tag">06</span></div>
+            <div class="hcard__media" data-video="cVuNViFbCO8" data-title="Chase Value Media Coverage — PR & Promotion" data-cat="PR Coverage" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/cVuNViFbCO8.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/cVuNViFbCO8/hqdefault.jpg'" alt="PR & Promotion" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">PR Coverage</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">PR & Promotion</h3>
+            <p class="hcard__desc">100+ media outlet relationships, press conferences and reputation defense.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="cVuNViFbCO8" data-title="Chase Value Media Coverage — PR & Promotion" data-cat="PR Coverage">Watch reel ▶</button><a class="hcard__ask" href="/services/pr-promotion/">Explore →</a></div>
+          </article>
+          <article class="hcard" style="--i:6" data-i="6">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 14.5l2.2-2.5 2 1.5 2.3-3.5"/><path d="M11 18.5h2"/></svg></span><span class="hcard__tag">07</span></div>
+            <div class="hcard__media" data-video="j9h6mGA-Cfc" data-title="Chase Up Summer Clearance — Digital Growth" data-cat="Digital ROI" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/j9h6mGA-Cfc.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/j9h6mGA-Cfc/hqdefault.jpg'" alt="Digital Marketing" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">Digital ROI</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">Digital Marketing</h3>
+            <p class="hcard__desc">Full-funnel Meta & Google Ads, SEO/GEO and conversion web ecosystems.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="j9h6mGA-Cfc" data-title="Chase Up Summer Clearance — Digital Growth" data-cat="Digital ROI">Watch reel ▶</button><a class="hcard__ask" href="/services/digital-marketing/">Explore →</a></div>
+          </article>
+          <article class="hcard" style="--i:7" data-i="7">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.3 14.5l1.5-5 1.5 5M9.8 13h2M14.6 9.5v5"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/></svg></span><span class="hcard__tag">08</span></div>
+            <div class="hcard__media" data-video="8vuI9vGcbTA" data-title="All-Electric MINI — AI Multi-Style Variations" data-cat="AI Studio" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/8vuI9vGcbTA.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/8vuI9vGcbTA/hqdefault.jpg'" alt="AI Video Ads" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">AI Studio</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">AI Video Ads</h3>
+            <p class="hcard__desc">10x faster generative video ad variations directed by senior human creatives.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="8vuI9vGcbTA" data-title="All-Electric MINI — AI Multi-Style Variations" data-cat="AI Studio">Watch reel ▶</button><a class="hcard__ask" href="/services/ai-video-ads/">Explore →</a></div>
+          </article>
+        </div></div>
+        <div class="hring__floor" aria-hidden="true"></div>
+      </div>
+      <div class="hring__ctrl">
+        <button type="button" class="hring__btn hring__prev" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <div class="hring__dots"></div>
+        <button type="button" class="hring__btn hring__next" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    </div>
   </div>
-</section><section class="svc-stage on-dark block" aria-label="All services">
-  <div class="svc-stage__canvas" aria-hidden="true"><canvas data-scene="0" data-offset="3.2" data-scale=".85"></canvas></div>
-  <div class="container"><div class="section-head"><div><span class="eyebrow">What we do</span><h2 class="h-section" data-split>Service <span class="outline">suite</span></h2></div><p class="lead">Hover a service to preview its world. Every service page lists exactly what we deliver.</p></div>
-  <div class="svc-rows"><a class="svc-row" href="/services/tvc-production/" data-scene="0"><div class="svc-row__icon"><img src="/assets/img/services/tvc-production.svg" alt="TVC Production" width="56" height="56" loading="lazy"></div><h3>TVC Production</h3><p>Produce high-impact, cinematic television commercials.</p><span class="svc-row__go" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a><a class="svc-row" href="/services/media-buying/" data-scene="2"><div class="svc-row__icon"><img src="/assets/img/services/media-buying.svg" alt="Media Buying" width="56" height="56" loading="lazy"></div><h3>Media Buying</h3><p>Turn views into measurable revenue.</p><span class="svc-row__go" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a><a class="svc-row" href="/services/outdoor-media/" data-scene="1"><div class="svc-row__icon"><img src="/assets/img/services/outdoor-media.svg" alt="Outdoor Media" width="56" height="56" loading="lazy"></div><h3>Outdoor Media</h3><p>Put your brand directly in your audience’s daily path.</p><span class="svc-row__go" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a><a class="svc-row" href="/services/btl-marketing/" data-scene="5"><div class="svc-row__icon"><img src="/assets/img/services/btl-marketing.svg" alt="BTL Marketing" width="56" height="56" loading="lazy"></div><h3>BTL Marketing</h3><p>Hit the ground with energetic campaigns that trigger immediate action.</p><span class="svc-row__go" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a><a class="svc-row" href="/services/corporate-events/" data-scene="3"><div class="svc-row__icon"><img src="/assets/img/services/corporate-events.svg" alt="Corporate Events" width="56" height="56" loading="lazy"></div><h3>Corporate Events</h3><p>Make your brand the talk of the town.</p><span class="svc-row__go" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a><a class="svc-row" href="/services/pr-promotion/" data-scene="4"><div class="svc-row__icon"><img src="/assets/img/services/pr-promotion.svg" alt="PR & Promotion" width="56" height="56" loading="lazy"></div><h3>PR &amp; Promotion</h3><p>Strategize your media presence in a crowded market.</p><span class="svc-row__go" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a><a class="svc-row" href="/services/digital-marketing/" data-scene="6"><div class="svc-row__icon"><img src="/assets/img/services/digital-marketing.svg" alt="Digital Marketing" width="56" height="56" loading="lazy"></div><h3>Digital Marketing</h3><p>Forget static pages and dead content.</p><span class="svc-row__go" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a><a class="svc-row" href="/services/ai-video-ads/" data-scene="7"><div class="svc-row__icon"><img src="/assets/img/services/ai-video-ads.svg" alt="AI Video Ads" width="56" height="56" loading="lazy"></div><h3>AI Video Ads</h3><p>Combine advanced AI tools with expert human brains.</p><span class="svc-row__go" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></div></div>
-</section><section class="process" aria-labelledby="proc-h"><div class="container"><div class="section-head"><div><span class="eyebrow eyebrow--green">Our process</span><h2 class="h-section" id="proc-h" data-split>How we <em>work</em></h2></div></div><div class="steps"><div class="step reveal" data-delay="0"><div class="step__top"><span class="step__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span></div><h3>Discover</h3><p>We understand your brand and goals.</p></div><div class="step reveal" data-delay="90"><div class="step__top"><span class="step__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span></div><h3>Strategize</h3><p>We create a custom strategy for action.</p></div><div class="step reveal" data-delay="180"><div class="step__top"><span class="step__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4L5.3 5.3"/></svg></span></div><h3>Execute</h3><p>We bring the strategy to life with precision.</p></div><div class="step reveal" data-delay="270"><div class="step__top"><span class="step__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><rect x="5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="16" y="4" width="3" height="14"/></svg></span></div><h3>Optimize</h3><p>We analyze, optimize and scale results.</p></div></div></div></section><section class="cta" aria-labelledby="cta-h">
+</section>
+<section class="deliv-sec on-dark" id="practices" aria-labelledby="prac-h">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow eyebrow--green">8 Specialized Practices</span><h2 class="h-section" id="prac-h" data-split>Inside Our Practice <span class="outline">Directory</span></h2></div>
+      <p class="lead">Select any discipline below to inspect its dedicated deliverables, execution pipeline, live campaign reels and pricing model.</p>
+    </div>
+    <div class="deliv-grid">
+      <article class="deliv-card">
+        <div class="deliv-card__top"><span class="deliv-card__num">01</span><span class="deliv-card__spec">In-House Cinema</span></div>
+        <h3>TVC &amp; Film Production</h3>
+        <p>Broadcast television commercials, high-hook social DVCs, corporate documentaries and post-production grading under one roof.</p>
+        <div class="deliv-card__tags"><span>ARRI / RED 4K</span><span>TV &amp; 9:16 Cuts</span></div>
+        <div style="margin-top:6px"><a class="link-arrow" href="/services/tvc-production/">Explore TVC Production →</a></div>
+      </article>
+      <article class="deliv-card">
+        <div class="deliv-card__top"><span class="deliv-card__num">02</span><span class="deliv-card__spec">PBA &amp; APNS Member</span></div>
+        <h3>Accredited Media Buying</h3>
+        <p>Direct institutional buying across Pakistan’s top TV networks, national print dailies, FM radio and programmatic video inventory.</p>
+        <div class="deliv-card__tags"><span>GRP Optimization</span><span>Verified Tear-Sheets</span></div>
+        <div style="margin-top:6px"><a class="link-arrow" href="/services/media-buying/">Explore Media Buying →</a></div>
+      </article>
+      <article class="deliv-card">
+        <div class="deliv-card__top"><span class="deliv-card__num">03</span><span class="deliv-card__spec">50+ Cities Network</span></div>
+        <h3>Outdoor Media (OOH &amp; DOOH)</h3>
+        <p>Arterial mega-hoardings, Overhead bridge gantries, 3D anamorphic SMD screens, airport branding and fleet transit wraps.</p>
+        <div class="deliv-card__tags"><span>Drone-Audited</span><span>Static &amp; SMD</span></div>
+        <div style="margin-top:6px"><a class="link-arrow" href="/services/outdoor-media/">Explore Outdoor Media →</a></div>
+      </article>
+      <article class="deliv-card">
+        <div class="deliv-card__top"><span class="deliv-card__num">04</span><span class="deliv-card__spec">GPS-Audited Field Teams</span></div>
+        <h3>BTL &amp; Experiential Marketing</h3>
+        <p>Trained brand ambassadors executing modern-trade LMT activations, mall kiosks, campus tours and nationwide mobile floats.</p>
+        <div class="deliv-card__tags"><span>Live Trial &amp; Sampling</span><span>50+ Cities</span></div>
+        <div style="margin-top:6px"><a class="link-arrow" href="/services/btl-marketing/">Explore BTL Marketing →</a></div>
+      </article>
+      <article class="deliv-card">
+        <div class="deliv-card__top"><span class="deliv-card__num">05</span><span class="deliv-card__spec">200+ Turnkey Events</span></div>
+        <h3>Corporate Events &amp; Galas</h3>
+        <p>Custom 3D scenic fabrication, concert line-array AV, VVIP state protocol and millisecond showcalling for launches &amp; summits.</p>
+        <div class="deliv-card__tags"><span>3D Stage Build</span><span>Zero-Incident Crew</span></div>
+        <div style="margin-top:6px"><a class="link-arrow" href="/services/corporate-events/">Explore Corporate Events →</a></div>
+      </article>
+      <article class="deliv-card">
+        <div class="deliv-card__top"><span class="deliv-card__num">06</span><span class="deliv-card__spec">100+ Media Outlets</span></div>
+        <h3>PR &amp; Brand Promotion</h3>
+        <p>Press conferences, DSNG TV coverage, editorial placements, vetted creator partnerships and 24/7 reputation protection.</p>
+        <div class="deliv-card__tags"><span>Earned Authority</span><span>Crisis Desk</span></div>
+        <div style="margin-top:6px"><a class="link-arrow" href="/services/pr-promotion/">Explore PR &amp; Promotion →</a></div>
+      </article>
+      <article class="deliv-card">
+        <div class="deliv-card__top"><span class="deliv-card__num">07</span><span class="deliv-card__spec">ROAS &amp; CRO Engineering</span></div>
+        <h3>Digital Marketing &amp; Web</h3>
+        <p>Full-funnel Meta CAPI &amp; Google SEM buying, technical SEO/GEO visibility and ultra-fast custom web &amp; Shopify ecosystems.</p>
+        <div class="deliv-card__tags"><span>Paid Acquisition</span><span>SEO / GEO / Web</span></div>
+        <div style="margin-top:6px"><a class="link-arrow" href="/services/digital-marketing/">Explore Digital Marketing →</a></div>
+      </article>
+      <article class="deliv-card">
+        <div class="deliv-card__top"><span class="deliv-card__num">08</span><span class="deliv-card__spec">10x Creative Velocity</span></div>
+        <h3>Hybrid AI Video Ads Studio</h3>
+        <p>Cinema-directed generative AI video ads, CGI environments and multi-hook variations delivered in 72 hours with full brand safety.</p>
+        <div class="deliv-card__tags"><span>72-Hr Turnaround</span><span>Human Art-Directed</span></div>
+        <div style="margin-top:6px"><a class="link-arrow" href="/services/ai-video-ads/">Explore AI Video Ads →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="block block--paper" id="imc-bundles" aria-labelledby="imc-h">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow eyebrow--green">Integrated Multiplier</span><h2 class="h-section" id="imc-h" data-split>360° Campaign <em>Architectures</em></h2></div>
+      <p class="lead">Single-channel agencies create isolated spikes. Combining physical, broadcast and digital touchpoints compounds brand recall by 3.4x.</p>
+    </div>
+    <div class="domain-grid">
+      <article class="domain-card"><span class="domain-card__kicker">Architecture 01</span><div class="domain-card__stat">Launch</div><h3>Flagship Brand &amp; Product Reveal</h3><p>Built for automotive models, residential towers and nationwide brand entries.</p><ul><li>• Hero TVC + Social DVC Cuts</li><li>• Prime Arterial OOH &amp; SMD Takeover</li><li>• Grand Reveal Gala + 100-Outlet PR</li></ul></article>
+      <article class="domain-card"><span class="domain-card__kicker">Architecture 02</span><div class="domain-card__stat">Surge</div><h3>Retail &amp; Store Footfall Blitz</h3><p>Engineered for supermarket openings, seasonal clearances and fashion drops.</p><ul><li>• Catchment Billboards &amp; Streamers</li><li>• Geo-Targeted Meta/TikTok Hook Ads</li><li>• On-Ground BTL Crowd Activation</li></ul></article>
+      <article class="domain-card"><span class="domain-card__kicker">Architecture 03</span><div class="domain-card__stat">Authority</div><h3>Corporate &amp; Institutional Prestige</h3><p>Designed for conglomerates, investor summits, policy forums and state bodies.</p><ul><li>• Corporate Documentary Film</li><li>• APNS Front-Page Print Jackets</li><li>• Conference Showcalling &amp; TV News</li></ul></article>
+      <article class="domain-card"><span class="domain-card__kicker">Architecture 04</span><div class="domain-card__stat">Scale</div><h3>Always-On AI &amp; Performance</h3><p>High-velocity digital acquisition engine that eliminates creative fatigue.</p><ul><li>• 15+ Hybrid AI Video Ad Hooks / Mo</li><li>• Server-Side Meta CAPI + Google SEM</li><li>• Technical SEO, GEO &amp; Landing CRO</li></ul></article>
+    </div>
+  </div>
+</section>
+<section class="deliv-sec on-dark" aria-labelledby="vert-h">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow eyebrow--green">Sector Mastery</span><h2 class="h-section" id="vert-h" data-split>Industries We <span class="outline">Dominate</span></h2></div>
+      <p class="lead">Deep category playbooks proven across Pakistan’s most competitive commercial and public sectors.</p>
+    </div>
+    <div class="deliv-grid">
+      <article class="deliv-card"><div class="deliv-card__top"><span class="deliv-card__num">01</span><span class="deliv-card__spec">Luxury &amp; Commercial</span></div><h3>Automotive &amp; Lubricants</h3><p>Showroom launches, nationwide vehicle rollouts, DOOH corridors and dealer conventions for global mobility leaders.</p><div class="deliv-card__tags"><span>BMW · MINI · Dewan</span><span>Idemitsu · Honda · Toyota</span></div></article>
+      <article class="deliv-card"><div class="deliv-card__top"><span class="deliv-card__num">02</span><span class="deliv-card__spec">High-Frequency Footfall</span></div><h3>Modern Trade &amp; Supermarkets</h3><p>Grand store openings, seasonal clearance blitzes, print supplements and aisle conversions across major cities.</p><div class="deliv-card__tags"><span>Imtiaz · Chase Up</span><span>Chase Value · Kifayah</span></div></article>
+      <article class="deliv-card"><div class="deliv-card__top"><span class="deliv-card__num">03</span><span class="deliv-card__spec">High-Ticket Investor</span></div><h3>Real Estate &amp; Developers</h3><p>Skyline hoardings, 3D architectural commercials, investor unveil galas and electronic/print media releases.</p><div class="deliv-card__tags"><span>Falaknaz · GFS · Armani</span><span>Sumsum · OTEL · HMR</span></div></article>
+      <article class="deliv-card"><div class="deliv-card__top"><span class="deliv-card__num">04</span><span class="deliv-card__spec">Household Penetration</span></div><h3>FMCG &amp; Food Brands</h3><p>Mass broadcast buying, APNS print campaigns, 50-city sampling tours and recipe/creator social ecosystems.</p><div class="deliv-card__tags"><span>Unity Foods · Young’s</span><span>Sunridge · Igloo</span></div></article>
+      <article class="deliv-card"><div class="deliv-card__top"><span class="deliv-card__num">05</span><span class="deliv-card__spec">High-Protocol Civic</span></div><h3>Government &amp; State Bodies</h3><p>Governor House state commemorations, governance conferences, public awareness drives and diplomatic events.</p><div class="deliv-card__tags"><span>Governor House · ISPR</span><span>Sindh Police · Consulates</span></div></article>
+      <article class="deliv-card"><div class="deliv-card__top"><span class="deliv-card__num">06</span><span class="deliv-card__spec">Seasonal Collections</span></div><h3>Fashion, Apparel &amp; Retail</h3><p>Celebrity mall launches, winter/festive OOH takeovers and ROAS-engineered e-commerce performance funnels.</p><div class="deliv-card__tags"><span>Diners · 9F · Oxford</span><span>MTJ · Sahar · Sohaye</span></div></article>
+    </div>
+  </div>
+</section>
+<section class="block" aria-labelledby="eng-h">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">How to Engage Us</span><h2 class="h-section" id="eng-h" data-split>Flexible <em>Engagement</em> Models</h2></div>
+      <p class="lead">Whether you need an annual 360° Agency-of-Record or a rapid 14-day launch sprint, we structure around your commercial goals.</p>
+    </div>
+    <div class="matrix-wrap">
+      <table class="matrix-table">
+        <thead><tr><th>Engagement Model</th><th>Best Suited For</th><th>Team &amp; Scope</th><th>Turnaround SLA</th></tr></thead>
+        <tbody>
+          <tr><td><b>360° Agency of Record (AOR)</b></td><td>Enterprise brands scaling across multiple channels year-round</td><td>Dedicated Account Director + Full 8-Practice Access</td><td><span class="matrix-pill">Priority Same-Day Desk</span></td></tr>
+          <tr><td><b>Turnkey Launch / Event Sprint</b></td><td>Product reveals, store openings, seasonal sales &amp; galas</td><td>Fixed-Scope Production, OOH, Event &amp; PR Squad</td><td><span class="matrix-pill">2 to 6 Week Sprint</span></td></tr>
+          <tr><td><b>Accredited Media &amp; OOH Desk</b></td><td>Brands seeking best-in-market TV, Print &amp; Hoarding rates</td><td>PBA/APNS Planners, Corridor Auditors &amp; Tear-Sheet Logs</td><td><span class="matrix-pill">48-Hr Media Plan</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="cta" aria-labelledby="cta-h">
   <canvas aria-hidden="true"></canvas>
   <div class="container cta__inner">
     <span class="eyebrow" style="color:#fff">Let's talk</span>

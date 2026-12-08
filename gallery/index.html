@@ -25,10 +25,10 @@
 
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=2.7">
+<link rel="stylesheet" href="/assets/css/style.css?v=3.0">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="/assets/js/hero3d.js" defer></script>
-<script src="/assets/js/main.js?v=2.7" defer></script>
+<script src="/assets/js/hero3d.js?v=3.0" defer></script>
+<script src="/assets/js/main.js?v=3.0" defer></script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -49,17 +49,94 @@
   <a class="btn" href="/contact/">Lock in Your Quote <span class="arr">→</span></a>
 </div>
 <main id="main">
-<section class="page-hero on-dark">
-  <canvas class="hero__canvas" data-scene="0" data-offset="2.8" aria-hidden="true"></canvas>
+<section class="page-hero page-hero--ring on-dark">
   <div class="hero__grid-floor" aria-hidden="true"></div>
   <div class="container page-hero__inner">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Media gallery</span></nav>
-    <h1 data-split data-split-now>Media <span class="red">gallery</span></h1>
-    <p class="lead">Live videos from our YouTube channel — campaigns, events, TVCs & more.</p>
-    <div class="page-hero__actions"><a class="btn btn--ghost btn--lg" href="https://www.youtube.com/channel/UCJfBhcCIDi1nuhFsdvqQLcg" target="_blank" rel="noopener">Open YouTube channel <span class="arr">↗</span></a></div>
-    <div class="page-hero__meta">Campaigns · events · <b>TVCs</b></div>
+    <div class="hero-split">
+      <div class="hero-split__copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Media gallery</span></nav>
+        <h1 data-split data-split-now>Media <span class="red">Gallery</span></h1>
+        <p class="lead">135+ verified campaign films, drone-audited OOH reels, live event recaps and broadcast commercials — streamed directly from our official production vault.</p>
+        <div class="page-hero__actions"><a class="btn btn--lg" href="#gal">Explore All 135+ Videos <span class="arr">↓</span></a><a class="btn btn--ghost btn--lg" href="https://www.youtube.com/@AdPulse." target="_blank" rel="noopener">YouTube Channel ↗</a></div>
+        <div class="hero-badges"><span class="hero-badge"><b>135+</b> Verified Reels</span><span class="hero-badge"><b>4K</b> Cinema &amp; Drone</span><span class="hero-badge"><b>Instant</b> HD Playback</span></div>
+      </div>
+      <div class="hring-wrap">
+      <div class="hring" data-hring aria-label="Media gallery featured reels 3D ring">
+        <div class="hring__scene"><div class="hring__ring" style="--n:6">
+          <article class="hcard is-front" style="--i:0" data-i="0">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="13" height="10" rx="2"/><path d="M15.5 11.5l6-3.5v10l-6-3.5"/><circle cx="6.5" cy="5" r="2.2"/><circle cx="11.8" cy="5" r="2.2"/></svg></span><span class="hcard__tag">01</span></div>
+            <div class="hcard__media" data-video="CQL6HKWmMYI" data-title="AdPulse Showreel" data-cat="Official Showreel" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/CQL6HKWmMYI.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CQL6HKWmMYI/hqdefault.jpg'" alt="AdPulse Showreel" loading="eager" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">Official Showreel</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">AdPulse Showreel</h3>
+            <p class="hcard__desc">Our flagship agency showreel uniting 360° commercials, events and outdoor campaigns.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="CQL6HKWmMYI" data-title="AdPulse Showreel" data-cat="Official Showreel">Watch reel ▶</button><a class="hcard__ask" href="#gal">Browse vault ↓</a></div>
+          </article>
+          <article class="hcard" style="--i:1" data-i="1">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="10" rx="1"/><path d="M8 13.5v7M16 13.5v7M5 20.5h14"/><path d="M6 10.5l3-3 3 2 4-4"/></svg></span><span class="hcard__tag">02</span></div>
+            <div class="hcard__media" data-video="diiLwpRsgwo" data-title="Oxford Winter Sale" data-cat="Latest OOH" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/diiLwpRsgwo.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/diiLwpRsgwo/hqdefault.jpg'" alt="Oxford Winter Sale" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">Latest OOH</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">Oxford Winter Sale</h3>
+            <p class="hcard__desc">Freshly uploaded outdoor hoarding campaign across prime retail corridors.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="diiLwpRsgwo" data-title="Oxford Winter Sale" data-cat="Latest OOH">Watch reel ▶</button><a class="hcard__ask" href="#gal">Browse vault ↓</a></div>
+          </article>
+          <article class="hcard" style="--i:2" data-i="2">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10v4a1 1 0 0 0 1 1h2l8 4.5V4.5l-8 4.5h-2a1 1 0 0 0-1 1z"/><path d="M7 15l1.5 5h2.5L10 15.5"/><path d="M18 9a4 4 0 0 1 0 6M20.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="hcard__tag">03</span></div>
+            <div class="hcard__media" data-video="cVuNViFbCO8" data-title="Chase Value PR" data-cat="Media Coverage" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/cVuNViFbCO8.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/cVuNViFbCO8/hqdefault.jpg'" alt="Chase Value PR" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">Media Coverage</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">Chase Value PR</h3>
+            <p class="hcard__desc">On-ground media coverage and broadcast highlights captured by our film crew.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="cVuNViFbCO8" data-title="Chase Value PR" data-cat="Media Coverage">Watch reel ▶</button><a class="hcard__ask" href="#gal">Browse vault ↓</a></div>
+          </article>
+          <article class="hcard" style="--i:3" data-i="3">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M8 21h8M12 18v3M8.5 2.5L12 6l3.5-3.5"/><path d="M6 10h6M6 13.5h8"/></svg></span><span class="hcard__tag">04</span></div>
+            <div class="hcard__media" data-video="SWKghLZ9D7U" data-title="Unity Foods Print" data-cat="Print Campaign" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/SWKghLZ9D7U.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/SWKghLZ9D7U/hqdefault.jpg'" alt="Unity Foods Print" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">Print Campaign</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">Unity Foods Print</h3>
+            <p class="hcard__desc">High-impact national newspaper campaign showcase from our media desk.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="SWKghLZ9D7U" data-title="Unity Foods Print" data-cat="Print Campaign">Watch reel ▶</button><a class="hcard__ask" href="#gal">Browse vault ↓</a></div>
+          </article>
+          <article class="hcard" style="--i:4" data-i="4">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/><path d="M3 21h18"/></svg></span><span class="hcard__tag">05</span></div>
+            <div class="hcard__media" data-video="0XnUqFWmqeQ" data-title="Chase Up Jinnah Ave" data-cat="Grand Opening" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/0XnUqFWmqeQ.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0XnUqFWmqeQ/hqdefault.jpg'" alt="Chase Up Jinnah Ave" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">Grand Opening</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">Chase Up Jinnah Ave</h3>
+            <p class="hcard__desc">Aerial & street-level coverage of outdoor hoardings and launch-day crowds.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="0XnUqFWmqeQ" data-title="Chase Up Jinnah Ave" data-cat="Grand Opening">Watch reel ▶</button><a class="hcard__ask" href="#gal">Browse vault ↓</a></div>
+          </article>
+          <article class="hcard" style="--i:5" data-i="5">
+            <div class="hcard__glow" aria-hidden="true"></div>
+            <div class="hcard__top"><span class="hcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18M5 20.5v-4h14v4"/><path d="M8 3.5l-3.5 10M16 3.5l3.5 10"/><path d="M12 7v6.5"/><circle cx="12" cy="4.8" r="1.6"/></svg></span><span class="hcard__tag">06</span></div>
+            <div class="hcard__media" data-video="87Wco-cH_yU" data-title="Governor House Gala" data-cat="Mega Event" data-cursor="PLAY"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/87Wco-cH_yU.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/87Wco-cH_yU/hqdefault.jpg'" alt="Governor House Gala" loading="lazy" decoding="async"><div class="hcard__live"></div><div class="hcard__shade"></div><span class="hcard__badge">Mega Event</span><span class="hcard__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
+            <h3 class="hcard__title">Governor House Gala</h3>
+            <p class="hcard__desc">Multi-camera live event cinematography and firework spectacle.</p>
+            <div class="hcard__foot"><button type="button" class="hcard__watch" data-video="87Wco-cH_yU" data-title="Governor House Gala" data-cat="Mega Event">Watch reel ▶</button><a class="hcard__ask" href="#gal">Browse vault ↓</a></div>
+          </article>
+        </div></div>
+        <div class="hring__floor" aria-hidden="true"></div>
+      </div>
+      <div class="hring__ctrl">
+        <button type="button" class="hring__btn hring__prev" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <div class="hring__dots"></div>
+        <button type="button" class="hring__btn hring__next" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    </div>
   </div>
-</section><section class="block"><div class="container"><div class="filters" role="group" aria-label="Filter videos" data-target="#gal"><button type="button" data-filter="all" aria-pressed="true" class="is-active">All videos</button><button type="button" data-filter="showreel" aria-pressed="false">Showreel</button><button type="button" data-filter="ooh" aria-pressed="false">OOH / Outdoor</button><button type="button" data-filter="events" aria-pressed="false">Events</button><button type="button" data-filter="tvc" aria-pressed="false">TVC / Films</button></div><div class="grid-cards" id="gal">
+</section>
+<section class="block block--paper" aria-labelledby="gal-cat-h" style="padding-bottom:28px">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow eyebrow--green">Production Archive</span><h2 class="h-section" id="gal-cat-h" data-split>Inside Our Video <em>Vault</em></h2></div>
+      <p class="lead">Every campaign we execute is documented on cinema cameras and aerial drones for complete client transparency.</p>
+    </div>
+    <div class="domain-grid">
+      <article class="domain-card"><span class="domain-card__kicker">Category 01</span><div class="domain-card__stat">Showreels</div><h3>Agency &amp; Sector Reels</h3><p>Fast-cut compilations of our flagship 360° work across Pakistan.</p></article>
+      <article class="domain-card"><span class="domain-card__kicker">Category 02</span><div class="domain-card__stat">OOH / DOOH</div><h3>Drone Corridor Audits</h3><p>Day-and-night aerial proof of hoardings, gantries, transit wraps and SMD screens.</p></article>
+      <article class="domain-card"><span class="domain-card__kicker">Category 03</span><div class="domain-card__stat">Live Events</div><h3>Multi-Cam Recaps</h3><p>Product unveils, conferences, speeches, awards galas and crowd activations.</p></article>
+      <article class="domain-card"><span class="domain-card__kicker">Category 04</span><div class="domain-card__stat">TVCs &amp; Print</div><h3>Commercials &amp; Releases</h3><p>Broadcast TVCs, social DVCs, electronic releases and print media showcases.</p></article>
+    </div>
+  </div>
+</section><section class="block"><div class="container"><div class="section-head"><div><span class="eyebrow">Full Channel Feed</span><h2 class="h-section" data-split>Filter Campaign <em>Reels</em></h2></div></div><div class="filters" role="group" aria-label="Filter videos" data-target="#gal"><button type="button" data-filter="all" aria-pressed="true" class="is-active">All videos</button><button type="button" data-filter="showreel" aria-pressed="false">Showreel</button><button type="button" data-filter="ooh" aria-pressed="false">OOH / Outdoor</button><button type="button" data-filter="events" aria-pressed="false">Events</button><button type="button" data-filter="tvc" aria-pressed="false">TVC / Films</button></div><div class="grid-cards" id="gal">
 <article class="vcard reveal is-in" data-cat="showreel" data-video="CQL6HKWmMYI" data-title="AdPulse Showreel" data-label="Showreel" data-cursor="PLAY">
   <div class="thumb"><img referrerpolicy="no-referrer" src="/assets/img/yt-thumbs/CQL6HKWmMYI.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CQL6HKWmMYI/hqdefault.jpg'" alt="AdPulse Showreel" loading="eager" decoding="async"><div class="thumb-fallback" aria-hidden="true"><span>Showreel</span></div><span class="proj__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
   <div class="vcard__body"><span class="chip chip--green">Showreel</span><h3>AdPulse Showreel</h3></div>
@@ -341,9 +418,6 @@
 </article><article class="vcard reveal" data-cat="tvc" data-video="wrjPsgfkLP8" data-title="@ChaseValueOfficial Documentary | by AdPulse" data-label="TVC" data-cursor="PLAY">
   <div class="thumb"><img referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/wrjPsgfkLP8/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no-thumb')"><div class="thumb-fallback" aria-hidden="true"><span>TVC</span></div><span class="proj__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
   <div class="vcard__body"><span class="chip">TVC</span><h3>@ChaseValueOfficial Documentary | by AdPulse</h3></div>
-</article><article class="vcard reveal" data-cat="ooh" data-video="68bC80ZdzfY" data-title="@ChaseUpOfficial OOH Campaign | by AdPulse" data-label="OOH" data-cursor="PLAY">
-  <div class="thumb"><img referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/68bC80ZdzfY/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no-thumb')"><div class="thumb-fallback" aria-hidden="true"><span>OOH</span></div><span class="proj__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
-  <div class="vcard__body"><span class="chip">OOH</span><h3>@ChaseUpOfficial OOH Campaign | by AdPulse</h3></div>
 </article><article class="vcard reveal" data-cat="tvc" data-video="y8ml8KTXRHw" data-title="@ChaseUpOfficial — Year End Dhamaka Offer — by AdPulse" data-label="TVC" data-cursor="PLAY">
   <div class="thumb"><img referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/y8ml8KTXRHw/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no-thumb')"><div class="thumb-fallback" aria-hidden="true"><span>TVC</span></div><span class="proj__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
   <div class="vcard__body"><span class="chip">TVC</span><h3>@ChaseUpOfficial — Year End Dhamaka Offer — by AdPulse</h3></div>
@@ -485,7 +559,20 @@
 </article><article class="vcard reveal" data-cat="tvc" data-video="HapOQ9wW4OU" data-title="All Pakistan Memon Federation Documentary" data-label="TVC" data-cursor="PLAY">
   <div class="thumb"><img referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/HapOQ9wW4OU/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no-thumb')"><div class="thumb-fallback" aria-hidden="true"><span>TVC</span></div><span class="proj__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></div>
   <div class="vcard__body"><span class="chip">TVC</span><h3>All Pakistan Memon Federation Documentary</h3></div>
-</article></div><div class="mini-stats"><div><b>100+</b><span>Videos Produced</span></div><div><b>50+</b><span>OOH Campaigns</span></div><div><b>200+</b><span>Events Managed</span></div><div><b>500+</b><span>Media Assets</span></div></div></div></section><section class="cta" aria-labelledby="cta-h">
+</article></div><div class="mini-stats"><div><b>100+</b><span>Videos Produced</span></div><div><b>50+</b><span>OOH Campaigns</span></div><div><b>200+</b><span>Events Managed</span></div><div><b>500+</b><span>Media Assets</span></div></div></div></section><section class="deliv-sec on-dark" aria-labelledby="gear-h">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow eyebrow--green">In-House Production Rig</span><h2 class="h-section" id="gear-h" data-split>How We <span class="outline">Capture</span> Every Campaign</h2></div>
+      <p class="lead">Dedicated film, drone and post-production units ensure every outdoor site, activation and commercial looks world-class.</p>
+    </div>
+    <div class="domain-grid domain-grid--3">
+      <article class="domain-card"><span class="domain-card__kicker">Cinema &amp; Aerial</span><h3>4K Cinema Rigs &amp; Drones</h3><p>Stabilized gimbal crews and licensed 4K aerial drone pilots capturing wide arterial OOH sightlines and mega-event scale.</p></article>
+      <article class="domain-card"><span class="domain-card__kicker">Rapid Turnaround</span><h3>Same-Day Event Highlights</h3><p>On-site ingest and editing suites delivering social-ready recap reels before your guests even leave the venue.</p></article>
+      <article class="domain-card"><span class="domain-card__kicker">Broadcast Finishing</span><h3>Color Grading &amp; Sound Mix</h3><p>Calibrated grading suites and licensed audio mastering delivering crisp playback across TV, LED walls and mobile screens.</p></article>
+    </div>
+  </div>
+</section>
+<section class="cta" aria-labelledby="cta-h">
   <canvas aria-hidden="true"></canvas>
   <div class="container cta__inner">
     <span class="eyebrow" style="color:#fff">Let's talk</span>
