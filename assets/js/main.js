@@ -762,17 +762,20 @@
     }
   });
 
-  /* ---------- Hero 3D Video Ring (All Pages) ---------- */
+  /* ---------- Hero 3D Video Showcase (8 Spatial Variants Across Pages) ---------- */
   qa("[data-hring]").forEach(function (box) {
     var wrap = box.closest(".hring-wrap") || box.parentNode;
     var hostSec = box.closest("#hero, .page-hero");
     var isHomeHero = !!(hostSec && hostSec.id === "hero");
+    var variant = box.getAttribute("data-variant") || "horizontal-ring";
+    var sceneEl = q(".hring__scene", box);
     var ring = q(".hring__ring", box), cards = qa(".hcard", box), n = cards.length;
     if (!ring || !n) return;
     ring.style.setProperty("--n", n);
-    var step = 360 / n, st = { r: 0 }, idx = 0, front = -1, hover = false, vis = true, vidTimer = null, t0 = performance.now();
+    var step = 360 / n, st = { r: 0, pos: 0 }, idx = 0, front = -1, hover = false, vis = true, vidTimer = null, t0 = performance.now();
     var dotsWrap = wrap ? q(".hring__dots", wrap) : null;
     var dotBtns = [];
+    var isSpatial = (variant === "curved-imax" || variant === "digital-monolith" || variant === "spiral-helix" || variant === "perspective-coverflow" || variant === "dual-orbit");
 
     if (dotsWrap) {
       dotsWrap.innerHTML = "";
@@ -788,11 +791,15 @@
 
     function updateRadius() {
       var cw = ring.offsetWidth || 320;
+      var ch = ring.offsetHeight || 410;
       var stageW = box.clientWidth || 720;
       var minRad = Math.round((cw / 2) / Math.tan(Math.PI / n) * (n >= 8 ? 1.04 : 1.14));
       var maxFitRad = Math.max(minRad, Math.round(stageW * 0.52));
       var rad = Math.max(240, Math.min(maxFitRad, Math.round(minRad * 1.1)));
       ring.style.setProperty("--r", rad + "px");
+      var vRad = Math.max(260, Math.round((ch / 2) / Math.tan(Math.PI / n) * 1.08));
+      ring.style.setProperty("--vr", vRad + "px");
+      if (isSpatial) render();
     }
     updateRadius();
     w.addEventListener("resize", updateRadius);
@@ -812,8 +819,6 @@
     function playFrontPreview(card) {
       if (vidTimer) clearTimeout(vidTimer);
       stopAllPreviews(card);
-      // Keep razor-sharp local HD campaign visual visible on front card (zero black buffering spinner);
-      // clicking the front card or "Watch reel" opens the instant full-HD Lightbox with sound.
     }
 
     function setFront(i) {
@@ -831,26 +836,116 @@
     }
 
     function render() {
-      var r = st.r;
-      ring.style.setProperty("--rot", r.toFixed(2) + "deg");
-      var normIdx = ((Math.round(-r / step) % n) + n) % n;
-      setFront(normIdx);
+      var mobile = w.innerWidth < 768;
+      var cw = ring.offsetWidth || 320;
+
+      // 1. Horizontal Cylinder Ring (Home — unchanged) & 2. Tilted Orbit (About, BTL)
+      if (variant === "horizontal-ring" || variant === "tilted-orbit") {
+        var r = st.r;
+        ring.style.setProperty("--rot", r.toFixed(2) + "deg");
+        var normIdx = ((Math.round(-r / step) % n) + n) % n;
+        setFront(normIdx);
+        cards.forEach(function (c, k) {
+          var a = ((k * step + r) % 360 + 540) % 360 - 180;
+          var absA = Math.abs(a);
+          var f = Math.cos(a * Math.PI / 180);
+          c.style.opacity = absA > 118 ? "0" : (0.24 + 0.76 * Math.max(0, f)).toFixed(3);
+          c.style.pointerEvents = absA < 105 ? "auto" : "none";
+        });
+        return;
+      }
+
+      // 3. Vertical Cinema Reel Wheel (X-axis Ferris Wheel — Services Hub, PR)
+      if (variant === "vertical-wheel") {
+        var rv = st.r;
+        ring.style.setProperty("--rot", rv.toFixed(2) + "deg");
+        var vIdx = ((Math.round(-rv / step) % n) + n) % n;
+        setFront(vIdx);
+        cards.forEach(function (c, k) {
+          var a = ((k * step + rv) % 360 + 540) % 360 - 180;
+          var absA = Math.abs(a);
+          var f = Math.cos(a * Math.PI / 180);
+          c.style.opacity = absA > 110 ? "0" : (0.22 + 0.78 * Math.max(0, f)).toFixed(3);
+          c.style.pointerEvents = absA < 96 ? "auto" : "none";
+        });
+        return;
+      }
+
+      // Spatial Card Formations (4..8) driven smoothly by continuous virtual index st.pos
+      var pos = st.pos;
+      var activeIdx = ((Math.round(pos) % n) + n) % n;
+      setFront(activeIdx);
+
       cards.forEach(function (c, k) {
-        var a = ((k * step + r) % 360 + 540) % 360 - 180;
-        var absA = Math.abs(a);
-        var f = Math.cos(a * Math.PI / 180);
-        c.style.opacity = absA > 118 ? "0" : (0.24 + 0.76 * Math.max(0, f)).toFixed(3);
-        c.style.pointerEvents = absA < 105 ? "auto" : "none";
+        var off = k - pos;
+        while (off > n / 2) off -= n;
+        while (off < -n / 2) off += n;
+        var aOff = Math.abs(off);
+        var sgn = off < 0 ? -1 : 1;
+        var tx = 0, ty = 0, tz = 0, ry = 0, rx = 0, sc = 1, op = 1;
+
+        if (variant === "curved-imax") {
+          // Concave inward-curving 3D IMAX panorama arc
+          var spanX = mobile ? cw * 0.78 : cw * 0.88;
+          tx = off * spanX;
+          tz = 56 - Math.min(aOff, 2.2) * (mobile ? 40 : 12) + Math.pow(aOff, 2) * (mobile ? 0 : 44);
+          ry = -off * (mobile ? 18 : 26);
+          sc = Math.max(0.72, 1.05 - aOff * 0.12);
+          op = aOff > 2.2 ? 0 : Math.max(0.22, 1 - aOff * 0.34);
+        } else if (variant === "digital-monolith") {
+          // 4-Sided Rotating Architectural Billboard Tower (0°, 90°, 180°, 270°)
+          var prismR = Math.round(cw * 0.54);
+          var angDeg = off * 90;
+          var angRad = angDeg * Math.PI / 180;
+          tx = Math.sin(angRad) * prismR;
+          tz = Math.cos(angRad) * prismR - prismR;
+          ry = angDeg;
+          sc = aOff < 0.45 ? 1.02 : 0.98;
+          op = aOff > 1.45 ? 0 : Math.max(0.18, Math.cos(Math.min(1, aOff) * Math.PI * 0.44));
+        } else if (variant === "spiral-helix") {
+          // 3D Helical Spiral Staircase (rotating Y + ascending/descending Y-offset)
+          var hRad = off * (mobile ? 0.65 : 0.82);
+          var hR = mobile ? cw * 0.82 : cw * 0.96;
+          tx = Math.sin(hRad) * hR;
+          ty = off * (mobile ? 28 : 48);
+          tz = (Math.cos(hRad) - 1) * (mobile ? 180 : 250);
+          ry = -off * (mobile ? 24 : 38);
+          sc = Math.max(0.7, 1.05 - aOff * 0.13);
+          op = aOff > 2.15 ? 0 : Math.max(0.18, 1 - aOff * 0.36);
+        } else if (variant === "perspective-coverflow") {
+          // 3D Angled Coverflow Deck (front scale 1.08, adjacent angled ±42°)
+          var cfX = mobile ? cw * 0.58 : cw * 0.68;
+          tx = off === 0 ? 0 : (sgn * (cfX * 0.78 + Math.max(0, aOff - 1) * cfX * 0.55));
+          tz = aOff < 0.5 ? 68 * (1 - aOff) : -85 - (aOff - 1) * 95;
+          ry = -sgn * Math.min(1, aOff) * (mobile ? 28 : 42);
+          sc = aOff < 0.5 ? (1.08 - aOff * 0.24) : Math.max(0.74, 0.92 - (aOff - 1) * 0.1);
+          op = aOff > 2.3 ? 0 : Math.max(0.2, 1 - aOff * 0.34);
+        } else {
+          // dual-orbit: Minimalist shallow 3-card spotlight arc (Contact, Blogs)
+          var doX = mobile ? cw * 0.68 : cw * 0.82;
+          tx = off * doX;
+          tz = -Math.min(aOff, 1.6) * (mobile ? 90 : 120);
+          ry = -off * (mobile ? 14 : 20);
+          sc = Math.max(0.8, 1.03 - aOff * 0.14);
+          op = aOff > 1.35 ? 0 : Math.max(0.12, 1 - aOff * 0.54);
+        }
+
+        c.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px," + tz.toFixed(1) + "px) rotateY(" + ry.toFixed(1) + "deg) rotateX(" + rx.toFixed(1) + "deg) scale(" + sc.toFixed(3) + ")";
+        c.style.opacity = op.toFixed(3);
+        c.style.zIndex = String(Math.round(30 - aOff * 8));
+        c.style.pointerEvents = op > 0.16 ? "auto" : "none";
       });
     }
 
     function stepTo(nextVirtualIdx) {
       idx = nextVirtualIdx;
       t0 = performance.now();
+      var dur = variant === "digital-monolith" ? 1.15 : 0.98;
       if (hasGsap && !reduced) {
-        w.gsap.to(st, { r: -idx * step, duration: 1.02, ease: "power3.inOut", onUpdate: render, overwrite: true });
+        w.gsap.to(st, { r: -idx * step, pos: idx, duration: dur, ease: "power3.inOut", onUpdate: render, overwrite: true });
       } else {
         st.r = -idx * step;
+        st.pos = idx;
         render();
       }
     }
@@ -880,24 +975,38 @@
       wrap.addEventListener("mouseleave", function () { hover = false; t0 = performance.now(); });
     }
 
-    var dragX = null;
+    var dragX = null, dragY = null;
     box.addEventListener("pointerdown", function (e) {
       if (e.target.closest("a, button")) return;
       dragX = e.clientX;
+      dragY = e.clientY;
     });
     w.addEventListener("pointerup", function (e) {
       if (dragX === null) return;
       var dx = e.clientX - dragX;
-      dragX = null;
-      if (Math.abs(dx) > 44) stepTo(idx + (dx < 0 ? 1 : -1));
+      var dy = e.clientY - dragY;
+      dragX = null; dragY = null;
+      if (variant === "vertical-wheel" && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 36) {
+        stepTo(idx + (dy < 0 ? 1 : -1));
+      } else if (Math.abs(dx) > 40) {
+        stepTo(idx + (dx < 0 ? 1 : -1));
+      }
     });
 
     if (finePointer && !reduced) {
       box.addEventListener("pointermove", function (e) {
         var r = box.getBoundingClientRect();
-        ring.style.setProperty("--tilt", (-5 - ((e.clientY - r.top) / r.height - 0.5) * 9).toFixed(1) + "deg");
+        var nx = (e.clientX - r.left) / r.width - 0.5;
+        var ny = (e.clientY - r.top) / r.height - 0.5;
+        ring.style.setProperty("--tilt", (-5 - ny * 9).toFixed(1) + "deg");
+        if (sceneEl && isSpatial) {
+          sceneEl.style.transform = "rotateY(" + (nx * 10).toFixed(2) + "deg) rotateX(" + (-ny * 7).toFixed(2) + "deg)";
+        }
       });
-      box.addEventListener("pointerleave", function () { ring.style.setProperty("--tilt", "-5deg"); });
+      box.addEventListener("pointerleave", function () {
+        ring.style.setProperty("--tilt", "-5deg");
+        if (sceneEl && isSpatial) sceneEl.style.transform = "";
+      });
     }
 
     if ("IntersectionObserver" in w) {

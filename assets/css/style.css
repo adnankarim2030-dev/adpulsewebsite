@@ -2917,3 +2917,66 @@ canvas.p3d-dim { opacity: .22 !important; }
   box-shadow: 0 18px 42px -6px rgba(225, 6, 0, .48), 0 0 0 2px var(--green-glow);
   border-color: var(--green-glow);
 }
+
+
+/* ==========================================================================
+   v4.4 UPGRADE — 8 Unique Page-Specific 3D Video Showcase Formations (Zero Clutter)
+   ========================================================================== */
+.hring__scene {
+  transition: transform .45s var(--ease);
+}
+
+/* Variant 2: Tilted 3D Orbital Halo (About, BTL) */
+.hring[data-variant="tilted-orbit"] .hring__scene {
+  transform: rotateZ(-14deg);
+}
+.hring[data-variant="tilted-orbit"] .hcard {
+  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r)) rotateZ(14deg);
+}
+@media (max-width: 767px) {
+  .hring[data-variant="tilted-orbit"] .hring__scene { transform: none; }
+  .hring[data-variant="tilted-orbit"] .hcard { transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r)); }
+}
+
+/* Variant 3: Vertical 3D Cinema Reel Wheel (Services Hub, PR) */
+.hring[data-variant="vertical-wheel"] {
+  height: clamp(430px, min(33vw, 62vh), 580px);
+}
+.hring[data-variant="vertical-wheel"] .hring__ring {
+  transform: translateZ(calc(var(--vr, 380px) * -1)) rotateY(-6deg) rotateX(var(--rot, 0deg));
+}
+.hring[data-variant="vertical-wheel"] .hcard {
+  transform: rotateX(calc(var(--i) * 360deg / var(--n))) translateZ(var(--vr, 380px));
+}
+.hring[data-variant="vertical-wheel"] .hcard.is-front {
+  box-shadow: inset 0 0 0 1.5px rgba(47, 203, 124, .45), 0 46px 90px -28px rgba(0, 0, 0, .96), 0 0 54px -16px rgba(225, 6, 0, .4);
+}
+
+/* Spatial Modes (Curved IMAX, Digital Monolith, Spiral Helix, Perspective Coverflow, Dual Orbit) */
+.hring[data-variant="curved-imax"] .hring__ring,
+.hring[data-variant="digital-monolith"] .hring__ring,
+.hring[data-variant="spiral-helix"] .hring__ring,
+.hring[data-variant="perspective-coverflow"] .hring__ring,
+.hring[data-variant="dual-orbit"] .hring__ring {
+  transform: none;
+}
+
+/* Variant 5: 4-Sided Digital Monolith Billboard Tower (Outdoor Media) */
+.hring[data-variant="digital-monolith"] .hring__ring {
+  --w: clamp(270px, min(21vw, 41vh), 376px);
+  height: clamp(390px, min(29vw, 56vh), 510px);
+}
+.hring[data-variant="digital-monolith"] .hcard {
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px rgba(47, 203, 124, .28), 0 36px 76px -28px rgba(0, 0, 0, .95);
+}
+
+/* Variant 6: Spiral Helix (AI Video Ads, Digital Marketing) */
+.hring[data-variant="spiral-helix"] {
+  height: clamp(430px, min(33vw, 62vh), 580px);
+}
+
+/* Variant 8: Minimalist Dual-Orbit Shallow Arc (Contact, Blogs) */
+.hring[data-variant="dual-orbit"] .hring__floor {
+  opacity: .68;
+}
