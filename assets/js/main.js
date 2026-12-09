@@ -1523,17 +1523,17 @@
         topic = "location";
         if (lang === "ur_ro") {
           return {
-            text: greetAck + "<b>📍 AdPulse Head Office & Timings:</b><br><b>Address:</b> Office #213, 2nd Floor, Pak Tower, Block 5 Clifton, Karachi, Pakistan.<br><b>Timings:</b> Monday to Saturday, 10:00 AM – 6:30 PM (Sunday Closed).<br><b>Nationwide Execution:</b> Karachi head office ke ilawa hum Lahore, Islamabad, Rawalpindi, Faisalabad aur poore Pakistan me projects aur outdoor media manage karte hain.<br><br>🗺️ <a href=\"https://maps.google.com/?q=Pak+Tower+Block+5+Clifton+Karachi\" target=\"_blank\" rel=\"noopener\"><b>Google Maps per Directions Dekhein</b></a><br>Aap office visit karna chahte hain to ek call ya WhatsApp message kar dein taake meeting schedule ho sake!",
+            text: greetAck + "<b>📍 AdPulse Head Office & Timings:</b><br><b>Address:</b> Office #213, 2nd Floor, Park Tower, Block 5 Clifton, Karachi, Pakistan.<br><b>Timings:</b> Monday to Saturday, 10:00 AM – 6:30 PM (Sunday Closed).<br><b>Nationwide Execution:</b> Karachi head office ke ilawa hum Lahore, Islamabad, Rawalpindi, Faisalabad aur poore Pakistan me projects aur outdoor media manage karte hain.<br><br>🗺️ <a href=\"https://maps.google.com/?q=Park+Tower+Block+5+Clifton+Karachi\" target=\"_blank\" rel=\"noopener\"><b>Google Maps per Directions Dekhein</b></a><br>Aap office visit karna chahte hain to ek call ya WhatsApp message kar dein taake meeting schedule ho sake!",
             pills: ["🗺️ Open Google Maps", "💬 Schedule Meeting on WhatsApp", "📞 Call +92 300 8463041", "📺 View Services"]
           };
         } else if (lang === "ur") {
           return {
-            text: greetAck + "<b>📍 ایڈپلس ہیڈ آفس اور اوقات:</b><br><b>پتہ:</b> آفس نمبر 213، دوسری منزل، پاک ٹاور، بلاک 5 کلفٹن، کراچی، پاکستان۔<br><b>اوقات:</b> پیر تا ہفتہ، صبح 10:00 تا شام 6:30 بجے۔<br><br>🗺️ <a href=\"https://maps.google.com/?q=Pak+Tower+Block+5+Clifton+Karachi\" target=\"_blank\" rel=\"noopener\"><b>گوگل میپس پر دیکھیں</b></a>",
+            text: greetAck + "<b>📍 ایڈپلس ہیڈ آفس اور اوقات:</b><br><b>پتہ:</b> آفس نمبر 213، دوسری منزل، پارک ٹاور، بلاک 5 کلفٹن، کراچی، پاکستان۔<br><b>اوقات:</b> پیر تا ہفتہ، صبح 10:00 تا شام 6:30 بجے۔<br><br>🗺️ <a href=\"https://maps.google.com/?q=Park+Tower+Block+5+Clifton+Karachi\" target=\"_blank\" rel=\"noopener\"><b>گوگل میپس پر دیکھیں</b></a>",
             pills: ["🗺️ گوگل میپس", "💬 واٹس ایپ میٹنگ", "📞 کال کریں", "📺 سروسز"]
           };
         } else {
           return {
-            text: greetAck + "<b>📍 AdPulse Office & Operating Hours:</b><br><b>Headquarters:</b> Office #213, 2nd Floor, Pak Tower, Block 5 Clifton, Karachi, Pakistan.<br><b>Office Hours:</b> Monday – Saturday, 10:00 AM – 6:30 PM.<br><b>Regional Reach:</b> Full-scale production and media activation across Lahore, Islamabad, Multan, and nationwide.<br><br>🗺️ <a href=\"https://maps.google.com/?q=Pak+Tower+Block+5+Clifton+Karachi\" target=\"_blank\" rel=\"noopener\"><b>Open in Google Maps</b></a><br>Would you like to drop by for a cup of coffee and a campaign brainstorm?",
+            text: greetAck + "<b>📍 AdPulse Office & Operating Hours:</b><br><b>Headquarters:</b> Office #213, 2nd Floor, Park Tower, Block 5 Clifton, Karachi, Pakistan.<br><b>Office Hours:</b> Monday – Saturday, 10:00 AM – 6:30 PM.<br><b>Regional Reach:</b> Full-scale production and media activation across Lahore, Islamabad, Multan, and nationwide.<br><br>🗺️ <a href=\"https://maps.google.com/?q=Park+Tower+Block+5+Clifton+Karachi\" target=\"_blank\" rel=\"noopener\"><b>Open in Google Maps</b></a><br>Would you like to drop by for a cup of coffee and a campaign brainstorm?",
             pills: ["🗺️ Get Directions", "💬 Book In-Person Meeting", "📞 Call +92 300 8463041", "📺 Explore Services"]
           };
         }
@@ -1544,17 +1544,17 @@
         topic = "contact";
         if (lang === "ur_ro") {
           return {
-            text: greetAck + "<b>📞 AdPulse Direct Contact Channels:</b><br>Hamari team hamesha ready hai aapki call ya message lene ke liye:<br><ul><li>📱 <b>WhatsApp / Mobile:</b> <a href=\"https://wa.me/" + WA + "?text=Assalam-o-Alaikum%20AdPulse,%20mujhe%20rabta%20karna%20hai\" target=\"_blank\" rel=\"noopener\"><b>+92 300 8463041</b></a></li><li>✉️ <b>Email:</b> <a href=\"mailto:info@adpulse.pk\">info@adpulse.pk</a></li><li>🏢 <b>Office:</b> Office #213, 2nd Floor, Pak Tower, Block 5 Clifton, Karachi</li><li>🌐 <b>Online Form:</b> <a href=\"/contact/\">Contact Form Fill Karein</a></li></ul>Aap direct WhatsApp button click kar ke abhi chat shuru kar sakte hain!",
+            text: greetAck + "<b>📞 AdPulse Direct Contact Channels:</b><br>Hamari team hamesha ready hai aapki call ya message lene ke liye:<br><ul><li>📱 <b>WhatsApp / Mobile:</b> <a href=\"https://wa.me/" + WA + "?text=Assalam-o-Alaikum%20AdPulse,%20mujhe%20rabta%20karna%20hai\" target=\"_blank\" rel=\"noopener\"><b>+92 300 8463041</b></a></li><li>✉️ <b>Email:</b> <a href=\"mailto:info@adpulse.pk\">info@adpulse.pk</a></li><li>🏢 <b>Office:</b> Office #213, 2nd Floor, Park Tower, Block 5 Clifton, Karachi</li><li>🌐 <b>Online Form:</b> <a href=\"/contact/\">Contact Form Fill Karein</a></li></ul>Aap direct WhatsApp button click kar ke abhi chat shuru kar sakte hain!",
             pills: ["💬 Chat on WhatsApp (+92 300 8463041)", "📋 Fill Contact Form", "📍 Office Location", "📺 View Services"]
           };
         } else if (lang === "ur") {
           return {
-            text: greetAck + "<b>📞 رابطہ کی تفصیلات:</b><br>فون / واٹس ایپ: <a href=\"https://wa.me/" + WA + "\" target=\"_blank\" rel=\"noopener\">+92 300 8463041</a><br>ای میل: info@adpulse.pk<br>دفتر: پاک ٹاور، بلاک 5 کلفٹن، کراچی۔",
+            text: greetAck + "<b>📞 رابطہ کی تفصیلات:</b><br>فون / واٹس ایپ: <a href=\"https://wa.me/" + WA + "\" target=\"_blank\" rel=\"noopener\">+92 300 8463041</a><br>ای میل: info@adpulse.pk<br>دفتر: پارک ٹاور، بلاک 5 کلفٹن، کراچی۔",
             pills: ["💬 واٹس ایپ", "📋 رابطہ فارم", "📍 گوگل میپس"]
           };
         } else {
           return {
-            text: greetAck + "<b>📞 Connect with AdPulse Leadership:</b><br>Reach out through any of our direct communications desks:<br><ul><li>📱 <b>Direct WhatsApp / Phone:</b> <a href=\"https://wa.me/" + WA + "?text=Hello%20AdPulse,%20I'd%20like%20to%20discuss%20a%20project\" target=\"_blank\" rel=\"noopener\"><b>+92 300 8463041</b></a></li><li>✉️ <b>Email:</b> <a href=\"mailto:info@adpulse.pk\">info@adpulse.pk</a></li><li>🏢 <b>Physical Address:</b> Office #213, 2nd Floor, Pak Tower, Block 5 Clifton, Karachi</li><li>🌐 <b>Brief Submission:</b> <a href=\"/contact/\">Online Project Inquiry</a></li></ul>Click WhatsApp to immediately connect with our account director.",
+            text: greetAck + "<b>📞 Connect with AdPulse Leadership:</b><br>Reach out through any of our direct communications desks:<br><ul><li>📱 <b>Direct WhatsApp / Phone:</b> <a href=\"https://wa.me/" + WA + "?text=Hello%20AdPulse,%20I'd%20like%20to%20discuss%20a%20project\" target=\"_blank\" rel=\"noopener\"><b>+92 300 8463041</b></a></li><li>✉️ <b>Email:</b> <a href=\"mailto:info@adpulse.pk\">info@adpulse.pk</a></li><li>🏢 <b>Physical Address:</b> Office #213, 2nd Floor, Park Tower, Block 5 Clifton, Karachi</li><li>🌐 <b>Brief Submission:</b> <a href=\"/contact/\">Online Project Inquiry</a></li></ul>Click WhatsApp to immediately connect with our account director.",
             pills: ["💬 Open WhatsApp Chat", "📋 Submit Brief Online", "📍 Directions to Office", "📺 Our Services"]
           };
         }
