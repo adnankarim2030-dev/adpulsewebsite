@@ -17,6 +17,8 @@
     initTiltGlassCards();
     initVelocityMarquee();
     initScrollChoreography();
+    initHomeEcosystem();
+    initImpactFilters();
   }
 
   /* --------------------------------------------------------------------------
@@ -310,6 +312,97 @@
         }
       );
     }
+  }
+
+  /* --------------------------------------------------------------------------
+     7. Home Interactive 360° Ecosystem Command Stage (.eco-sec)
+     -------------------------------------------------------------------------- */
+  function initHomeEcosystem() {
+    var sec = d.querySelector("[data-eco]");
+    if (!sec) return;
+    var items = qa(".eco-item", sec);
+    var stage = sec.querySelector(".eco-stage");
+    if (!items.length || !stage) return;
+
+    var elBadge = stage.querySelector("[data-eco-badge]");
+    var elTitle = stage.querySelector("[data-eco-title]");
+    var elDesc = stage.querySelector("[data-eco-desc]");
+    var elImg = stage.querySelector("[data-eco-img]");
+    var elKpis = stage.querySelector("[data-eco-kpis]");
+    var elTags = stage.querySelector("[data-eco-tags]");
+    var elExplore = stage.querySelector("[data-eco-explore]");
+    var elWatch = stage.querySelector("[data-eco-watch]");
+
+    var cur = 0, hovered = false;
+
+    function show(i) {
+      cur = (i + items.length) % items.length;
+      var it = items[cur];
+      items.forEach(function (b, k) {
+        b.classList.toggle("is-active", k === cur);
+        b.setAttribute("aria-selected", k === cur ? "true" : "false");
+      });
+      if (elBadge) elBadge.textContent = it.dataset.badge || "";
+      if (elTitle) elTitle.innerHTML = (it.dataset.title || "") + "<span>.</span>";
+      if (elDesc) elDesc.textContent = it.dataset.desc || "";
+      if (elImg) { elImg.src = it.dataset.img || ""; elImg.alt = it.dataset.title || ""; }
+      if (elExplore) elExplore.href = it.dataset.href || "/services/";
+      if (elWatch) {
+        elWatch.dataset.video = it.dataset.video || "";
+        elWatch.dataset.title = it.dataset.vtitle || it.dataset.title || "";
+        elWatch.dataset.cat = it.dataset.title || "";
+      }
+      if (elKpis) {
+        var ks = (it.dataset.kpis || "").split("|");
+        elKpis.innerHTML = ks.map(function (pair) {
+          var p = pair.split(":");
+          return '<div class="svc-dash__kpi"><b>' + (p[0] || "") + '</b><span>' + (p[1] || "") + '</span></div>';
+        }).join("");
+      }
+      if (elTags) {
+        var ts = (it.dataset.tags || "").split("|");
+        elTags.innerHTML = ts.map(function (t) { return "<span>" + t + "</span>"; }).join("");
+      }
+    }
+
+    items.forEach(function (it, k) {
+      it.addEventListener("click", function () { show(k); });
+      if (finePointer) {
+        it.addEventListener("mouseenter", function () { show(k); });
+      }
+    });
+    sec.addEventListener("mouseenter", function () { hovered = true; });
+    sec.addEventListener("mouseleave", function () { hovered = false; });
+
+    show(0);
+    if (!reduced) {
+      setInterval(function () {
+        if (!hovered && !d.hidden) show(cur + 1);
+      }, 5500);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     8. Home Clean Filterable Editorial Impact Casebook (.imp-sec)
+     -------------------------------------------------------------------------- */
+  function initImpactFilters() {
+    var bar = d.querySelector("[data-imp-filters]");
+    if (!bar) return;
+    var btns = qa("button", bar);
+    var cards = qa("#imp-grid .imp-card");
+    btns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var f = btn.dataset.filter || "all";
+        btns.forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        cards.forEach(function (c) {
+          var cats = (c.dataset.cat || "").split(" ");
+          c.classList.toggle("is-hidden", f !== "all" && cats.indexOf(f) < 0);
+        });
+      });
+    });
   }
 
   if (d.readyState === "loading") {
