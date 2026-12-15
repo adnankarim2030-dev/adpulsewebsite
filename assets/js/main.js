@@ -610,8 +610,11 @@
       cards.forEach(function (c, k) {
         var o = k - active; if (o > n / 2) o -= n; if (o < -n / 2) o += n;
         var a = Math.abs(o);
-        c.style.transform = "translate(-50%,-50%) translateX(" + o * (narrow ? 72 : 56) + "%) translateZ(" + (-a * 200) + "px) rotateY(" + (-o * 30) + "deg) scale(" + (1 - Math.min(a, 3) * 0.08) + ")";
-        c.style.opacity = a > 2 ? 0 : a === 2 ? 0.35 : 1;
+        var shift = narrow ? 92 : 66;
+        var scale = a === 0 ? 1 : (a === 1 ? 0.84 : 0.72);
+        c.style.transform = "translate(-50%,-50%) translateX(" + (o * shift) + "%) translateZ(" + (-a * 190) + "px) rotateY(" + (-o * 26) + "deg) scale(" + scale + ")";
+        c.style.opacity = a > 1 ? 0 : (a === 1 ? (narrow ? 0.25 : 0.72) : 1);
+        c.style.pointerEvents = a > 1 ? "none" : "auto";
         c.style.zIndex = 10 - a;
         c.style.filter = a ? "brightness(.55) saturate(.8)" : "none";
         c.classList.toggle("is-active", a === 0);
