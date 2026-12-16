@@ -11,11 +11,9 @@
   var qa = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
 
   function init() {
-    initHeroWebGL();
     initMagneticButtons();
     initFrostedCursor();
     initTiltGlassCards();
-    initVelocityMarquee();
     initScrollChoreography();
     initHomeEcosystem();
     initImpactFilters();

@@ -14,25 +14,17 @@
   };
   var WA = "923008463041";
 
-  /* ---------- Smooth scroll ---------- */
+  /* ---------- Smooth scroll (native GPU compositor scrolling for zero stutter) ---------- */
   var lenis = null;
-  if (w.Lenis && !reduced) {
-    try {
-      lenis = new w.Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 1 });
-      if (hasGsap) {
-        lenis.on("scroll", w.ScrollTrigger.update);
-        w.gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-        w.gsap.ticker.lagSmoothing(0);
-      } else (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
-      d.addEventListener("click", function (e) {
-        var a = e.target.closest && e.target.closest('a[href^="#"]');
-        if (!a || a.getAttribute("href").length < 2) return;
-        var t = q(a.getAttribute("href")); if (!t) return;
-        e.preventDefault(); lenis.scrollTo(t, { offset: -80 });
-      });
-    } catch (err) { lenis = null; }
-  }
-  var lockScroll = function (v) { if (lenis) { v ? lenis.stop() : lenis.start(); } d.body.style.overflow = v ? "hidden" : ""; };
+  d.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2) return;
+    var t = q(a.getAttribute("href")); if (!t) return;
+    e.preventDefault();
+    var top = t.getBoundingClientRect().top + (w.scrollY || 0) - 80;
+    w.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
+  });
+  var lockScroll = function (v) { d.body.style.overflow = v ? "hidden" : ""; };
 
   /* ---------- Intro: Pakistan pulse map ---------- */
   var pre = q(".preloader");
@@ -176,9 +168,18 @@
     var dot = d.createElement("div"), ring = d.createElement("div");
     dot.className = "cursor"; ring.className = "cursor-ring"; ring.innerHTML = "<span></span>";
     d.body.appendChild(dot); d.body.appendChild(ring); root.classList.add("has-cursor");
-    var mx = -100, my = -100, rx = -100, ry = -100, label = q("span", ring);
-    w.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)"; }, { passive: true });
-    (function tick() { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)"; requestAnimationFrame(tick); })();
+    var mx = -100, my = -100, rx = -100, ry = -100, curRaf = 0, label = q("span", ring);
+    function curTick() {
+      rx += (mx - rx) * 0.22; ry += (my - ry) * 0.22;
+      ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
+      if (Math.abs(mx - rx) > 0.25 || Math.abs(my - ry) > 0.25) curRaf = requestAnimationFrame(curTick);
+      else curRaf = 0;
+    }
+    w.addEventListener("pointermove", function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
+      if (!curRaf) curRaf = requestAnimationFrame(curTick);
+    }, { passive: true });
     d.addEventListener("pointerover", function (e) {
       var t = e.target.closest && e.target.closest("[data-cursor], a, button, summary, input, select, textarea");
       ring.classList.remove("is-hover", "is-label");
@@ -614,9 +615,10 @@
         var scale = a === 0 ? 1 : (a === 1 ? 0.84 : 0.72);
         c.style.transform = "translate(-50%,-50%) translateX(" + (o * shift) + "%) translateZ(" + (-a * 190) + "px) rotateY(" + (-o * 26) + "deg) scale(" + scale + ")";
         c.style.opacity = a > 1 ? 0 : (a === 1 ? (narrow ? 0.25 : 0.72) : 1);
+        c.style.visibility = a > 1 ? "hidden" : "visible";
         c.style.pointerEvents = a > 1 ? "none" : "auto";
-        c.style.zIndex = 10 - a;
-        c.style.filter = a ? "brightness(.55) saturate(.8)" : "none";
+        c.style.zIndex = Math.max(0, 10 - a);
+        c.style.filter = a === 1 ? "brightness(.55) saturate(.8)" : "none";
         c.classList.toggle("is-active", a === 0);
         c.setAttribute("aria-hidden", a > 1 ? "true" : "false");
         c.tabIndex = a === 0 ? 0 : -1;
@@ -1027,16 +1029,12 @@
     render();
     if (hostSec) hostSec._hring = { goTo: goToIndex };
 
-    /* Inner pages auto-rotate on their own; Home hero is driven by #hero's synced timer */
+    /* Inner pages auto-rotate cleanly via low-CPU timer (zero idle RAF overhead) */
     if (!isHomeHero && !reduced) {
-      var t0 = performance.now(), lastT = t0, AUTO_MS = 5200;
-      (function autoTick(now) {
-        var dt = now - lastT; lastT = now;
+      setInterval(function () {
         var modalOpen = !!(lb && lb.classList.contains("is-open"));
-        if (!vis || hover || d.hidden || modalOpen) t0 += dt;
-        else if (now - t0 >= AUTO_MS) stepTo(idx + 1);
-        requestAnimationFrame(autoTick);
-      })(lastT);
+        if (vis && !hover && !d.hidden && !modalOpen) stepTo(idx + 1);
+      }, 5200);
     }
   });
 
@@ -1081,15 +1079,21 @@
     w.addEventListener("pointerup", function () { if (sx === null) return; if (Math.abs(moved) > 50) go(active + (moved < 0 ? 1 : -1)); sx = null; });
     sl.addEventListener("mouseenter", function () { hover = true; });
     sl.addEventListener("mouseleave", function () { hover = false; t0 = performance.now(); });
-    var last = performance.now();
-    (function tick(now) {
+    var last = performance.now(), tRaf = 0;
+    function tick(now) {
+      tRaf = 0;
+      if (!inView || d.hidden) return;
       var dt = now - last; last = now;
-      if (!inView || hover || d.hidden || !entered) t0 += dt;
+      if (hover || !entered) t0 += dt;
       var k = Math.min(1, (now - t0) / DUR);
       if (bar) bar.style.transform = "scaleX(" + k + ")";
       if (k >= 1) go(active + 1);
-      requestAnimationFrame(tick);
-    })(last);
+      tRaf = requestAnimationFrame(tick);
+    }
+    if ("IntersectionObserver" in w) new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting && !tRaf && !d.hidden) { last = performance.now(); tRaf = requestAnimationFrame(tick); }
+    }, { threshold: 0.05 }).observe(sl);
+    else tRaf = requestAnimationFrame(tick);
     w.addEventListener("resize", layout);
   });
 
