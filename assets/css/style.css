@@ -823,6 +823,11 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 /* ---------- Showreels (coverflow) ---------- */
 .reels { padding-block: clamp(64px, 7vw, 108px); overflow: hidden; position: relative; isolation: isolate; }
 .reels::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 50% at 50% 60%, rgba(225, 6, 0, .18), transparent 70%), radial-gradient(30% 40% at 85% 20%, rgba(8, 140, 70, .16), transparent 70%); }
+.reels .section-head { align-items: flex-end; margin-bottom: clamp(28px, 3.6vw, 48px); }
+.reels .section-head .lead { max-width: 44ch; text-align: right; text-wrap: balance; line-height: 1.55; margin-left: auto; }
+@media (max-width: 900px) {
+  .reels .section-head .lead { text-align: left; margin-left: 0; max-width: 52ch; }
+}
 .coverflow { position: relative; height: clamp(260px, 35vw, 476px); perspective: 1500px; margin-block: 14px 20px; touch-action: pan-y; }
 .cf-card {
   position: absolute; left: 50%; top: 50%; width: min(760px, 56vw); aspect-ratio: 16 / 9; max-width: 92vw;
