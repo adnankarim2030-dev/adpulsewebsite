@@ -262,17 +262,23 @@
     d.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
   });
 
-  /* drawer */
+  /* drawer (right slide-in with click-outside backdrop) */
   var burger = q(".burger");
   if (burger) {
-    burger.addEventListener("click", function () {
-      var open = !root.classList.contains("nav-open");
+    var backdrop = d.createElement("div");
+    backdrop.className = "drawer-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+    d.body.appendChild(backdrop);
+    function setDrawer(open) {
       root.classList.toggle("nav-open", open);
       burger.setAttribute("aria-expanded", open ? "true" : "false");
       lockScroll(open);
-      if (header) header.classList.remove("is-hidden");
-    });
-    qa(".drawer a").forEach(function (a) { a.addEventListener("click", function () { root.classList.remove("nav-open"); lockScroll(false); }); });
+      if (open && header) header.classList.remove("is-hidden");
+    }
+    burger.addEventListener("click", function () { setDrawer(!root.classList.contains("nav-open")); });
+    backdrop.addEventListener("click", function () { setDrawer(false); });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("nav-open")) setDrawer(false); });
+    qa(".drawer a").forEach(function (a) { a.addEventListener("click", function () { setDrawer(false); }); });
   }
 
   /* ---------- Cursor ---------- */
