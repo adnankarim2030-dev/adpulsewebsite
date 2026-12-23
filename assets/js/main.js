@@ -26,57 +26,169 @@
   });
   var lockScroll = function (v) { d.body.style.overflow = v ? "hidden" : ""; };
 
-  /* ---------- Intro: Pakistan pulse map ---------- */
+  /* ---------- Intro: Particle-to-Logo Cinematic Transition ---------- */
   var pre = q(".preloader");
   var readyFired = false;
   function finishPreloader() { if (readyFired) return; readyFired = true; root.classList.add("is-loaded"); d.dispatchEvent(new Event("adpulse:ready")); }
   if (pre) {
-    if (store.get("ap-seen") || reduced || !hasGsap) { pre.remove(); pre = null; setTimeout(finishPreloader, 0); }
-    else {
-      store.set("ap-seen", "1");
+    if (reduced || !hasGsap || store.get("ap-seen-v54") === "1") {
+      pre.classList.add("is-done"); pre.remove(); finishPreloader();
+    } else {
+      store.set("ap-seen-v54", "1");
       lockScroll(true);
-      var G = w.gsap, map = q(".intro__map", pre), outline = q(".intro__outline", pre), arcs = qa(".intro__arc", pre), cities = qa(".intro__city", pre);
-      var L = outline.getTotalLength();
-      G.set(outline, { strokeDasharray: L, strokeDashoffset: L });
-      arcs.forEach(function (a) { var l = a.getTotalLength(); G.set(a, { strokeDasharray: l, strokeDashoffset: l }); });
-      G.set(cities, { scale: 0, opacity: 0, transformOrigin: "50% 50%" });
-      G.set(".intro__line", { y: 20, opacity: 0 });
-      G.set(".intro__brand .logo__emblem", { scale: 0, rotate: -120, opacity: 0 });
+      var G = w.gsap;
+      var orb = q(".intro-orb", pre);
+      var core = q(".intro-orb__core", pre);
+      var outerR = q(".intro-orb__ring--outer", pre);
+      var dashR = q(".intro-orb__ring--dash", pre);
+      var innerR = q(".intro-orb__ring--inner", pre);
+      var barFill = q(".intro-orb__bar i", pre);
+      var pCanvas = q(".intro-particles", pre);
+      var pRaf = 0, pStop = false;
+
+      if (outerR && outerR.getTotalLength) {
+        var rLen = outerR.getTotalLength();
+        G.set(outerR, { strokeDasharray: rLen, strokeDashoffset: rLen });
+      }
+      G.set(core, { scale: 0.92, opacity: 0 });
+      G.set([dashR, innerR], { scale: 0.72, opacity: 0, transformOrigin: "50% 50%" });
+      G.set(".intro__line", { y: 18, opacity: 0 });
+      G.set(".intro__brand .logo__emblem", { scale: 0, rotate: -60, opacity: 0 });
       G.set([".intro__brand .logo__word", ".intro__brand .logo__imc"], { clipPath: "inset(0 100% 0 0)" });
-      var tl = G.timeline({ onComplete: function () { pre.classList.add("is-done"); pre.remove(); } });
-      tl.fromTo(map, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, 0)
-        .to(outline, { strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut" }, 0)
-        .fromTo(".intro__base", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0.7)
-        .to(".intro__dots", { opacity: 0.32, duration: 0.8 }, 1.0)
-        .to(cities[0], { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(3)" }, 1.15)
-        .fromTo(".intro__wave.w1", { attr: { r: 10 }, opacity: 1 }, { attr: { r: 1150 }, opacity: 0.25, duration: 1.9, ease: "power2.out" }, 1.3)
-        .fromTo(".intro__wave.w2", { attr: { r: 10 }, opacity: 1 }, { attr: { r: 1150 }, opacity: 0.2, duration: 1.9, ease: "power2.out" }, 1.6)
-        .fromTo(".intro__wave.w3", { attr: { r: 10 }, opacity: 1 }, { attr: { r: 1150 }, opacity: 0, duration: 1.9, ease: "power2.out" }, 1.9)
-        .to(".intro__dots", { opacity: 0.6, duration: 0.5, yoyo: true, repeat: 1 }, 1.5)
-        .to(arcs, { strokeDashoffset: 0, duration: 0.7, ease: "power2.out", stagger: 0.09 }, 1.4)
-        .to(cities.slice(1), { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(2.6)", stagger: 0.11 }, 1.7)
-        .to(".intro__brand .logo__emblem", { scale: 1, rotate: 0, opacity: 1, duration: 0.9, ease: "back.out(1.8)" }, 1.8)
-        .to(".intro__brand .logo__word", { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "expo.out" }, 2.1)
-        .to(".intro__brand .logo__imc", { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "expo.out" }, 2.35)
-        .to(".intro__line", { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, 2.05)
-        .addLabel("exit", 4.1)
-        .to(map, { scale: 1.18, opacity: 0, duration: 0.8, ease: "power3.in" }, "exit")
-        .to([".intro__line", ".intro__skip"], { opacity: 0, duration: 0.4 }, "exit")
-        .add(function () { flyLogo(); }, "exit+=0.35");
-      /* FLIP: the intro logo flies into the header logo's spot */
+
+      // Particle-to-Logo 2D Canvas Engine (samples real emblem.webp pixels & swirls them into the logo)
+      function startParticles() {
+        if (!pCanvas) return;
+        var ctx = pCanvas.getContext("2d");
+        if (!ctx) return;
+        var dpr = Math.min(w.devicePixelRatio || 1, 1.5);
+        var W = w.innerWidth, H = w.innerHeight;
+        pCanvas.width = Math.round(W * dpr);
+        pCanvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var cr = core ? core.getBoundingClientRect() : { left: W / 2 - 70, top: H / 2 - 120, width: 140, height: 140 };
+        var cx = cr.left + cr.width / 2;
+        var cy = cr.top + cr.height / 2;
+        var drawSize = cr.width * 0.72;
+
+        var img = new Image();
+        img.src = "/assets/img/emblem.webp";
+        img.onload = function () {
+          var S = 110;
+          var off = d.createElement("canvas");
+          off.width = S; off.height = S;
+          var octx = off.getContext("2d");
+          octx.drawImage(img, 0, 0, S, S);
+          var data;
+          try { data = octx.getImageData(0, 0, S, S).data; } catch (e) { return; }
+
+          var parts = [];
+          var step = W < 640 ? 4 : 3;
+          for (var y = 0; y < S; y += step) {
+            for (var x = 0; x < S; x += step) {
+              var idx = (y * S + x) * 4;
+              if (data[idx + 3] > 95) {
+                var tx = cx + ((x / S) - 0.5) * drawSize;
+                var ty = cy + ((y / S) - 0.5) * drawSize;
+                var ang = Math.random() * Math.PI * 2;
+                var dist = 220 + Math.random() * Math.max(W, H) * 0.55;
+                var r = data[idx], g = data[idx + 1], b = data[idx + 2];
+                // Boost vibrancy for dark obsidian backdrop
+                var col = "rgb(" + Math.min(255, r + 25) + "," + Math.min(255, g + 25) + "," + Math.min(255, b + 25) + ")";
+                parts.push({
+                  sx: cx + Math.cos(ang) * dist,
+                  sy: cy + Math.sin(ang) * dist,
+                  tx: tx, ty: ty,
+                  swirl: (Math.random() > 0.5 ? 1 : -1) * (1.2 + Math.random() * 2.2),
+                  size: 1.5 + Math.random() * 1.9,
+                  delay: Math.random() * 0.22,
+                  col: col
+                });
+              }
+            }
+          }
+          // Add 45 ambient emerald & crimson spark dust particles
+          for (var m = 0; m < 45; m++) {
+            var a2 = Math.random() * Math.PI * 2;
+            var d2 = drawSize * (0.58 + Math.random() * 0.65);
+            parts.push({
+              sx: cx + Math.cos(a2) * (d2 + 360),
+              sy: cy + Math.sin(a2) * (d2 + 360),
+              tx: cx + Math.cos(a2) * d2,
+              ty: cy + Math.sin(a2) * d2,
+              swirl: (m % 2 ? 1 : -1) * 1.8,
+              size: 1.4 + Math.random() * 1.4,
+              delay: Math.random() * 0.25,
+              col: m % 2 === 0 ? "#2FCB7C" : "#E10600"
+            });
+          }
+
+          var t0 = performance.now();
+          var FORM_MS = 1280;
+          function frame(now) {
+            if (pStop) return;
+            var elapsed = (now - t0) / 1000;
+            ctx.clearRect(0, 0, W, H);
+            var globalFade = elapsed > 1.75 ? Math.max(0, 1 - (elapsed - 1.75) / 0.55) : 1;
+            if (globalFade <= 0.01) { pStop = true; return; }
+            ctx.globalAlpha = globalFade;
+
+            for (var i = 0; i < parts.length; i++) {
+              var p = parts[i];
+              var raw = Math.max(0, Math.min(1, (elapsed - p.delay) / (FORM_MS / 1000)));
+              // Cubic ease-out with spiral curl that decays to 0 as particles lock onto logo
+              var e = 1 - Math.pow(1 - raw, 3.6);
+              var rem = 1 - e;
+              var dx = p.sx - p.tx, dy = p.sy - p.ty;
+              var rot = p.swirl * rem * rem;
+              var cs = Math.cos(rot), sn = Math.sin(rot);
+              var px = p.tx + (dx * cs - dy * sn) * rem;
+              var py = p.ty + (dx * sn + dy * cs) * rem;
+              ctx.fillStyle = p.col;
+              ctx.beginPath();
+              ctx.arc(px, py, p.size * (0.85 + 0.5 * rem), 0, 6.283);
+              ctx.fill();
+            }
+            pRaf = requestAnimationFrame(frame);
+          }
+          pRaf = requestAnimationFrame(frame);
+        };
+      }
+      startParticles();
+
+      var tl = G.timeline({ onComplete: function () { pStop = true; if (pRaf) cancelAnimationFrame(pRaf); pre.classList.add("is-done"); pre.remove(); } });
+      tl.to(outerR, { strokeDashoffset: 0, duration: 1.1, ease: "power3.inOut" }, 0.35)
+        .to(dashR, { scale: 1, opacity: 1, rotate: 90, duration: 1.15, ease: "power3.out" }, 0.45)
+        .to(innerR, { scale: 1, opacity: 1, rotate: -140, duration: 1.15, ease: "power3.out" }, 0.5)
+        .to(core, { scale: 1, opacity: 1, duration: 0.65, ease: "power2.out" }, 1.12)
+        .fromTo(".intro-orb__pulse--red", { scale: 0.4, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 1.05, ease: "power2.out" }, 1.18)
+        .fromTo(".intro-orb__pulse--green", { scale: 0.4, opacity: 0.8 }, { scale: 2.75, opacity: 0, duration: 1.15, ease: "power2.out" }, 1.32)
+        .to(".intro-orb__flare", { xPercent: 240, duration: 0.72, ease: "power2.inOut" }, 1.3)
+        .to(".intro__brand .logo__emblem", { scale: 1, rotate: 0, opacity: 1, duration: 0.6, ease: "back.out(1.8)" }, 1.25)
+        .to(".intro__brand .logo__word", { clipPath: "inset(0 0% 0 0)", duration: 0.65, ease: "expo.out" }, 1.38)
+        .to(".intro__brand .logo__imc", { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "expo.out" }, 1.54)
+        .to(".intro__line", { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 1.48)
+        .to(barFill, { scaleX: 1, duration: 2.0, ease: "power2.inOut" }, 0.15)
+        .addLabel("exit", 2.45)
+        .to(orb, { scale: 1.18, opacity: 0, duration: 0.5, ease: "power3.in" }, "exit")
+        .to([".intro__line", ".intro-orb__bar", ".intro__skip"], { opacity: 0, duration: 0.35 }, "exit")
+        .add(function () { flyLogo(); }, "exit+=0.18");
+
       var flown = false;
       function flyLogo() {
         if (flown) return; flown = true;
+        pStop = true; if (pRaf) cancelAnimationFrame(pRaf);
         var from = q(".intro__brand", pre), target = q(".site-header .logo");
         var done = function () { if (target) G.set(target, { opacity: 1 }); lockScroll(false); finishPreloader(); pre.classList.add("is-done"); pre.remove(); };
-        if (!from || !target) { G.to(pre, { opacity: 0, duration: 0.6, onComplete: done }); return; }
+        if (!from || !target) { G.to(pre, { opacity: 0, duration: 0.5, onComplete: done }); return; }
         G.set(target, { opacity: 0 });
         var a = from.getBoundingClientRect(), b = target.getBoundingClientRect();
         var k = b.width / a.width;
-        G.to(from, { x: (b.left + b.width / 2) - (a.left + a.width / 2), y: (b.top + b.height / 2) - (a.top + a.height / 2), scale: k, duration: 1.05, ease: "expo.inOut", transformOrigin: "50% 50%" });
-        G.to(pre, { backgroundColor: "rgba(10,12,11,0)", duration: 0.9, delay: 0.25, ease: "power2.inOut" });
+        G.to(from, { x: (b.left + b.width / 2) - (a.left + a.width / 2), y: (b.top + b.height / 2) - (a.top + a.height / 2), scale: k, duration: 0.88, ease: "expo.inOut", transformOrigin: "50% 50%" });
+        G.to(pre, { backgroundColor: "rgba(10,12,11,0)", duration: 0.72, delay: 0.15, ease: "power2.inOut" });
         pre.style.setProperty("--grid-o", "0");
-        G.delayedCall(1.08, done);
+        G.delayedCall(0.9, done);
       }
       q(".intro__skip", pre).addEventListener("click", function () { if (!flown) { tl.seek("exit"); tl.progress(1); flyLogo(); } });
       d.addEventListener("keydown", function esc(e) { if (e.key === "Escape" && !flown) { tl.progress(1); flyLogo(); d.removeEventListener("keydown", esc); } });
@@ -531,13 +643,14 @@
 
   /* ---------- Lightbox ---------- */
   var lb = q(".lightbox"), lbFrame = lb && q(".lightbox__video", lb), lastFocus = null;
-  function openVideo(id, title, cat) {
+  function openVideo(id, title, cat, start) {
     if (!lb) return;
     lastFocus = d.activeElement;
-    lbFrame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&enablejsapi=1&rel=0&modestbranding=1&playsinline=1" title="' + (title || "Video") + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>';
+    var sp = start ? "&start=" + parseInt(start, 10) : "";
+    lbFrame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1' + sp + '&enablejsapi=1&rel=0&modestbranding=1&playsinline=1" title="' + (title || "Video") + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>';
     q(".lightbox__title", lb).textContent = title || "";
     q(".lightbox__cat", lb).textContent = cat || "";
-    q(".lightbox__yt", lb).href = "https://www.youtube.com/watch?v=" + id;
+    q(".lightbox__yt", lb).href = "https://www.youtube.com/watch?v=" + id + (start ? "&t=" + parseInt(start, 10) + "s" : "");
     lb.classList.add("is-open"); lb.setAttribute("aria-hidden", "false");
     lockScroll(true);
     q(".lightbox__close", lb).focus();
@@ -561,7 +674,7 @@
     var hc = t.closest(".hcard");
     if (hc && !hc.classList.contains("is-front")) return;
     e.preventDefault();
-    openVideo(t.dataset.video, t.dataset.title, t.dataset.label || t.dataset.cat);
+    openVideo(t.dataset.video, t.dataset.title, t.dataset.label || t.dataset.cat, t.dataset.start);
   });
   qa("[data-video]").forEach(function (t) {
     if (t.tagName !== "BUTTON" && t.tagName !== "A") {
