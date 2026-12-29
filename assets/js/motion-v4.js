@@ -298,18 +298,6 @@
         }
       );
     });
-
-    // Edge-to-Edge Oversized ADPULSE Footer Watermark Reveal (completes 100% through final "E")
-    var giant = d.querySelector(".footer__giant");
-    if (giant) {
-      gsap.fromTo(giant,
-        { y: 28, opacity: 0.45, backgroundSize: "0% 100%" },
-        {
-          y: 0, opacity: 1, backgroundSize: "100% 100%", ease: "none",
-          scrollTrigger: { trigger: giant, start: "top 98%", end: "bottom bottom", scrub: 0.5 }
-        }
-      );
-    }
   }
 
   /* --------------------------------------------------------------------------
