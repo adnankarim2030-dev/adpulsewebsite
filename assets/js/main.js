@@ -1327,6 +1327,20 @@
       });
       if (!ok) return;
       var v = function (id) { var el = q("#" + id); return el ? el.value.trim() : ""; };
+      try {
+        fetch("/api/lead/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: v("cf-name"),
+            company: v("cf-company"),
+            email: v("cf-email"),
+            phone: v("cf-phone"),
+            service: v("cf-service"),
+            message: v("cf-message")
+          })
+        }).catch(function () {});
+      } catch (err) {}
       var text = "Hello AdPulse IMC,%0A%0A" +
         encodeURIComponent("Name: " + v("cf-name")) + "%0A" +
         encodeURIComponent("Company: " + (v("cf-company") || "-")) + "%0A" +
