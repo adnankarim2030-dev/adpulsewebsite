@@ -26,10 +26,10 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AdvertisingAgency", "name": "AdPulse IMC (Pvt) Ltd.", "url": "https://adpulse.pk", "logo": "https://adpulse.pk/logo.png", "telephone": "+92 3008463041", "email": "info@adpulse.pk", "address": {"@type": "PostalAddress", "streetAddress": "Office #213, 2nd Floor, Park Tower, Block 5 Clifton", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://www.facebook.com/adpulse.pk", "https://www.instagram.com/adpulse.pk", "https://www.linkedin.com/company/adpulsepk/posts/?feedView=all", "https://www.youtube.com/channel/UCJfBhcCIDi1nuhFsdvqQLcg"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What makes AdPulse different from other marketing agencies?", "acceptedAnswer": {"@type": "Answer", "text": "We cut through digital noise by combining custom in-house production with high-energy ground activations and unmissable outdoor media. Unlike traditional agencies, we don't rely on generic templates or slow timelines."}}, {"@type": "Question", "name": "Can breaking traditional marketing rules really improve business ROI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Replacing generic corporate templates with authentic, human-focused messaging directly improves ROI. AdPulse has proven that this disruptive approach helps companies break through market noise."}}]}]}</script>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=6.2">
+<link rel="stylesheet" href="/assets/css/style.css?v=6.4">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="/assets/js/hero3d.js?v=6.2" defer></script>
-<script src="/assets/js/main.js?v=6.2" defer></script>
+<script src="/assets/js/main.js?v=6.5" defer></script>
 <script src="/assets/js/motion-v4.js?v=6.2" defer></script>
 </head>
 <body>
@@ -564,5 +564,122 @@
   <div class="chat__quick"></div>
   <form class="chat__form"><label class="sr-only" for="chat-input">Type your message</label><input id="chat-input" type="text" autocomplete="off" placeholder="Type your message…"><button type="submit" aria-label="Send"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button></form>
 </section>
+<style>
+.ny-popup{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:clamp(16px,3vw,32px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility .4s ease}
+.ny-popup.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.ny-popup__backdrop{position:absolute;inset:0;background:rgba(10,12,11,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ny-popup__dialog{position:relative;z-index:1;width:min(880px,92vw);border-radius:20px;padding:2px;background:linear-gradient(135deg,rgba(225,6,0,.85),rgba(255,255,255,.18) 50%,rgba(47,203,124,.85));box-shadow:0 36px 90px -20px rgba(0,0,0,.85),0 0 60px -18px rgba(225,6,0,.35),0 0 60px -18px rgba(47,203,124,.3);transform:scale(.92) translateY(16px);transition:transform .48s cubic-bezier(.16,1,.3,1)}
+.ny-popup.is-open .ny-popup__dialog{transform:none}
+.ny-popup__media{position:relative;width:100%;aspect-ratio:16/9;max-height:82svh;border-radius:18px;overflow:hidden;background:#000}
+.ny-popup__media video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.ny-popup__close{position:absolute;top:-16px;right:-16px;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:#0A0C0B;color:#FFF;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.55);transition:background .25s ease,transform .25s ease,border-color .25s ease}
+.ny-popup__close svg{width:20px;height:20px}
+.ny-popup__close:hover{background:#E10600;border-color:#E10600;transform:scale(1.08) rotate(90deg)}
+.ny-popup__sound{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,12,11,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#FFF;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:background .25s ease,transform .25s ease,border-color .25s ease}
+.ny-popup__sound:hover{background:rgba(225,6,0,.88);border-color:rgba(255,255,255,.38);transform:translateY(-1px)}
+.ny-popup__sound svg{width:16px;height:16px;flex-shrink:0}
+.ny-popup__sound .ny-popup__ico-unmuted{display:none}
+.ny-popup__sound.is-unmuted .ny-popup__ico-muted{display:none}
+.ny-popup__sound.is-unmuted .ny-popup__ico-unmuted{display:block}
+@media (max-width:640px){.ny-popup__dialog{width:94vw;border-radius:16px}.ny-popup__media{border-radius:14px}.ny-popup__close{top:-12px;right:-8px;width:38px;height:38px}.ny-popup__sound{top:10px;left:10px;padding:6px 11px;font-size:12px}}
+</style>
+<div class="ny-popup" id="nyPopup" aria-hidden="true" role="dialog" aria-modal="true" aria-label="AdPulse New Year 2027 Video">
+  <div class="ny-popup__backdrop" data-ny-close></div>
+  <div class="ny-popup__dialog">
+    <button class="ny-popup__close" type="button" data-ny-close aria-label="Close video popup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="ny-popup__media">
+      <video id="nyPopupVideo" autoplay muted playsinline controls preload="auto">
+        <source src="AdPulse-New-Year-2027-Unlock-15s-WhatsApp.mp4" type="video/mp4">
+      </video>
+      <button class="ny-popup__sound" type="button" id="nyPopupSound" aria-label="Unmute video">
+        <svg class="ny-popup__ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <svg class="ny-popup__ico-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span>Tap for Sound</span>
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var popup = document.getElementById("nyPopup");
+  if (!popup) return;
+  var video = document.getElementById("nyPopupVideo");
+  var soundBtn = document.getElementById("nyPopupSound");
+  var opened = false;
+
+  function syncSound() {
+    if (!video || !soundBtn) return;
+    var unmuted = !video.muted && video.volume > 0;
+    soundBtn.classList.toggle("is-unmuted", unmuted);
+    soundBtn.setAttribute("aria-label", unmuted ? "Mute video" : "Unmute video");
+    var span = soundBtn.querySelector("span");
+    if (span) span.textContent = unmuted ? "Sound On" : "Tap for Sound";
+  }
+
+  function openPopup() {
+    if (opened) return;
+    opened = true;
+    popup.classList.add("is-open");
+    popup.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (video) {
+      video.muted = true;
+      try { video.currentTime = 0; } catch (e) {}
+      var p = video.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+      syncSound();
+    }
+  }
+
+  function closePopup() {
+    popup.classList.remove("is-open");
+    popup.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (video) video.pause();
+  }
+
+  popup.querySelectorAll("[data-ny-close]").forEach(function (el) {
+    el.addEventListener("click", closePopup);
+  });
+
+  if (soundBtn && video) {
+    soundBtn.addEventListener("click", function () {
+      video.muted = !video.muted;
+      if (!video.muted && video.volume === 0) video.volume = 1;
+      if (video.paused) {
+        var p = video.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      }
+      syncSound();
+    });
+    video.addEventListener("volumechange", syncSound);
+  }
+
+  if (video) {
+    video.addEventListener("ended", closePopup);
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && popup.classList.contains("is-open")) closePopup();
+  });
+
+  function scheduleOpen() { setTimeout(openPopup, 250); }
+  if (document.documentElement.classList.contains("is-loaded")) {
+    scheduleOpen();
+  } else {
+    document.addEventListener("adpulse:ready", scheduleOpen, { once: true });
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        if (!opened && !document.querySelector(".preloader:not(.is-done)")) openPopup();
+      }, 600);
+    });
+    setTimeout(function () {
+      if (!opened) openPopup();
+    }, 6500);
+  }
+})();
+</script>
 </body>
 </html>
